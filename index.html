@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Gowun+Dodum&display=swap">
 <style>
-:root{color-scheme:light;--bg:#b5d3c4;--ink:#22322c;--card:#fffaf0;--line:#5f8575;--red:#c93f28;--gold:#f2bd45;--navy:#27476b;--ft:"Yeon Sung","Gowun Dodum",sans-serif;--fb:"Gowun Dodum","Noto Sans KR",sans-serif}
+:root{color-scheme:light;--bg:#b5d3c4;--ink:#22322c;--card:#fffaf0;--line:#5f8575;--red:#c93f28;--gold:#f2bd45;--navy:#27476b}
+html{touch-action:manipulation}button:disabled{pointer-events:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip;word-break:keep-all}
 h1,h2,button,.t{font-family:var(--ft);font-weight:400}h1,h2,p{margin:0}[hidden]{display:none!important}
@@ -17,6 +18,13 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px}svg{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.lg{display:inline-flex;align-items:center;gap:6px;justify-self:start}.lg svg{width:22px;height:22px;flex:none}.lg select{font:16px var(--fb);min-height:44px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:4px 8px}
+:is(html:lang(ja),html:lang(zh)) *{word-break:normal!important;line-break:strict}html:lang(ja) :is(h1,h2,p,button,span,b){word-break:auto-phrase!important}
+html:not(:lang(ko)) .slot b{white-space:normal;line-height:1.1;font-size:15px;overflow-wrap:anywhere}html:not(:lang(ko)) #msg{overflow-wrap:break-word}
+html:lang(en) :is(h1,h2,p,button,span,b,small){word-break:normal!important}html:lang(en) .slot b{font-size:14px;overflow-wrap:break-word}
+.slot{display:grid}.slot>button:first-child{height:auto!important;min-height:64px}html:not(:lang(ko)) .slot small{font-size:12px;line-height:1.2;padding-right:14px}html:not(:lang(ko)) .slot.say small{padding:0}.says{grid-auto-rows:max-content}.pen .t{min-width:0}
+.slot b{white-space:normal!important;line-height:1.15}@media(max-width:480px){.slot b{font-size:15px}}html:not(:lang(ko)) #lids button{font-size:14px;align-content:start}html:not(:lang(ko)) #lids em{min-height:34px!important}html:not(:lang(ko)) #sign span{font-size:clamp(17px,2.1vw,25px)}html:lang(ja) #ask h1{font-size:clamp(32px,4.4vw,56px)}html:not(:lang(ko)) #rn{font-size:clamp(34px,5vw,58px)}html:not(:lang(ko)) #bless p{font-size:clamp(22px,2.8vw,30px)}html:lang(ja) #msg{font-size:19px}@media(max-width:340px){html:lang(ja) #lids button{font-size:12px}}html:lang(ja) #lids button{word-break:break-all!important;line-break:loose}
 </style></head><body>
 <style>
 #intro{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -30,7 +38,7 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 </style>
 <section id="intro">
 <div id="pic"></div>
-<div id="ask"><div><h1>랜덤 떡국 끓이기</h1><p>복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.</p></div>
+<div id="ask"><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><div><h1>랜덤 떡국 끓이기</h1><p>복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.</p></div>
 <form id="af"><fieldset id="birth"><legend>언제 태어났어요?</legend><label>년<select id="by"></select></label><label>월<select id="bm"></select></label><label>일<select id="bd"></select></label></fieldset>
 <div class="row"><button class="go" id="ago">떡국 끓이러 가기</button><button type="button" id="secret">비밀로 할래</button></div>
 <p id="aerr" aria-live="polite"></p><p class="small">생년월일은 나이를 계산할 때만 쓰고, 저장하거나 어디로 보내지 않아요. 비밀로 하면 나이가 랜덤으로 정해져요.</p></form><div class="row"><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
@@ -68,7 +76,7 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 <div id="box"><div id="tabs"><button id="t0">복주머니 열기</button><button id="t1">직접 고르기</button></div><p id="msg" class="t" aria-live="polite"></p><div id="lids"></div></div>
 <div class="row"><button id="all" class="go">한 번에 다 넣기</button><button id="undo">되돌리기</button><button id="reset">냄비 비우기</button></div>
 <div id="eat"><h2>나이를 어떻게 먹을까요?</h2><p id="ehint"></p><div class="row"><button id="e0" class="go">평범하게 먹기</button><button id="e1" class="my">과감하게 먹기</button></div></div>
-<div class="row"><button id="again">나이 다시 정하기</button><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
+<div class="row"><button id="again">나이 다시 정하기</button><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
 <style>
 #res{padding:clamp(16px,3vw,28px);gap:16px}#rn{font-size:clamp(46px,7vw,76px);line-height:1.02;color:var(--red)}#res.mystic #rn{color:var(--navy)}
 #rage{font-size:20px;line-height:1.5}#rage b{font-family:var(--ft);font-weight:400;font-size:26px;background:linear-gradient(transparent 58%,#ffd76e 58%)}
@@ -76,7 +84,7 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 </style>
 <div id="res" hidden tabindex="-1"><h2 id="rn"></h2><p id="rage"></p><p id="rt"></p><div id="bless"><small>새해 덕담</small><p id="btext" aria-live="polite"></p></div>
 <div class="row"><button id="more" class="go"></button><button id="swap"></button><button id="bnext">덕담 하나 더 듣기</button></div>
-<div class="row"><button id="shoot">이미지 저장/복사</button><button id="newp">새 떡국 끓이기</button><button id="again2">나이 다시 정하기</button><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div>
+<div class="row"><button id="shoot">이미지 저장/복사</button><button id="newp">새 떡국 끓이기</button><button id="again2">나이 다시 정하기</button><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div>
 <p class="small">앞은 한국나이, 괄호 안은 만 나이예요. 떡국을 먹으면 둘 다 같이 늘어나는 건 재미로 보는 거고, 진짜 만 나이는 생일에 올라가요.</p></div>
 </section></main>
 <style>
@@ -86,6 +94,228 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 <script>
 {
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+// ───────── 언어 ─────────
+// DICT: 한국어 문장 → [영어, 일본어, 중국어(간체)]. {n:을/를}은 한국어 조사, {n#단수/복수}는 영어 단·복수
+const DICT={"이미지를 만들지 못했어요. 다시 눌러 주세요":["Couldn't make the image. Please try again","画像を作れませんでした。もう一度押してください","图片生成失败，请再点一次"],
+"이미지 저장/복사":["Save / copy image","画像を保存・コピー","保存/复制图片"],
+"이미지 저장":["Save image","画像を保存","保存图片"],
+"공유하기":["Share","共有する","分享"],
+"이미지 복사":["Copy image","画像をコピー","复制图片"],
+"링크 복사":["Copy link","リンクをコピー","复制链接"],
+"닫기":["Close","閉じる","关闭"],
+"되돌리기":["Undo","元に戻す","撤销"],
+"2027년 정미년, 붉은 양의 해":["2027, the Year of the Red Sheep","2027年 丁未（ひのとひつじ）、赤い羊の年","2027丁未年，火羊之年"],
+"그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.":["Press and hold or right-click the picture to save it.","画像を長押しまたは右クリックして保存してください。","请长按或右键点击图片进行保存。"],
+"이미지를 만들지 못했어요. 다시 눌러 주세요.":["Couldn't make the image. Please try again.","画像を作れませんでした。もう一度押してください。","图片生成失败，请再点一次。"],
+"이미지를 저장했어요.":["Image saved.","画像を保存しました。","图片已保存。"],
+"저장하지 않았어요.":["Not saved.","保存しませんでした。","未保存。"],
+"공유했어요.":["Shared.","共有しました。","已分享。"],
+"공유하지 못했어요. 이미지를 저장해서 보내 주세요.":["Couldn't share. Please save the image and send it instead.","共有できませんでした。画像を保存して送ってください。","分享失败，请保存图片后发送。"],
+"이미지를 복사했어요. 메신저에 붙여 넣으세요.":["Image copied. Paste it into a chat.","画像をコピーしました。チャットに貼り付けてください。","图片已复制，可以粘贴到聊天窗口。"],
+"복사하지 못했어요. 이미지 저장을 써 주세요.":["Couldn't copy. Please use Save image.","コピーできませんでした。「画像を保存」を使ってください。","复制失败，请使用“保存图片”。"],
+"링크를 복사하지 못했어요.":["Couldn't copy the link.","リンクをコピーできませんでした。","链接复制失败。"],
+"모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요":["Everything is locked. Unlock at least one","すべて固定されています。鍵を1つ外してください","全部都锁定了，请解开一个锁"],
+"{n} 고정":["Lock {n}","{n}を固定","锁定{n}"],
+"새해 복 많이 받으세요!":["Happy New Year!","すてきな新年を！","新年快乐！"],
+"복":["복","福","福"],
+"저장하지 못했다면 그림을 길게 눌러 저장하세요.":["If it didn't save, press and hold the picture to save it.","保存できなかったときは、画像を長押しして保存してください。","如果没有保存成功，请长按图片保存。"],
+"그림을 길게 눌러 저장하세요.":["Press and hold the picture to save it.","画像を長押しして保存してください。","请长按图片保存。"],
+"이 앱 안에서는 버튼으로 저장이 안 돼요. 그림을 길게 눌러 저장하거나 크롬에서 열어 주세요.":["The save button doesn't work inside this app. Press and hold the picture, or open this page in Chrome.","このアプリの中ではボタンで保存できません。画像を長押しするか、Chromeで開いてください。","在这个应用里无法用按钮保存。请长按图片保存，或用Chrome打开。"],
+"이미지를 저장했어요. 안 보이면 그림을 길게 눌러 저장하세요.":["Image saved. If you can't find it, press and hold the picture to save it.","画像を保存しました。見つからないときは、画像を長押しして保存してください。","图片已保存。如果找不到，请长按图片保存。"],
+"그림을 길게 눌러도 저장할 수 있어요.":["You can also press and hold the picture to save it.","画像を長押ししても保存できます。","长按图片也可以保存。"],
+"다시 눌러 주세요":["Try again","もう一度押してください","请再点一次"],
+"랜덤 떡국 끓이기":["Random Tteokguk Kitchen","ランダムトックク作り","随机年糕汤厨房"],
+"복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.":["In Korea, a bowl of tteokguk (rice cake soup) on New Year's Day is said to make you a year older. Open lucky pouches, fill your bowl, and eat up.","韓国ではお正月にトックク（韓国風お雑煮）を食べると、ひとつ年を取ると言います。福袋を開けて具材を引き、一杯食べて、年も取りましょう。","在韩国，新年吃一碗年糕汤就代表长了一岁。打开福袋抽食材，吃完一碗，也长一岁吧。"],
+"언제 태어났어요?":["When were you born?","生まれたのはいつですか？","你是什么时候出生的？"],
+"년":["Year","年","年"],
+"월":["Month","月","月"],
+"일":["Day","日","日"],
+"선택":["Select","選択","请选择"],
+"떡국 끓이러 가기":["Start cooking","トックク作りを始める","开始煮年糕汤"],
+"비밀로 할래":["Keep it secret","秘密にする","我要保密"],
+"생년월일은 나이를 계산할 때만 쓰고, 저장하거나 어디로 보내지 않아요. 비밀로 하면 나이가 랜덤으로 정해져요.":["Your birth date is used only to work out your age. It isn't saved or sent anywhere. If you keep it secret, you'll get a random age.","生年月日は年齢の計算にだけ使い、保存や送信はしません。秘密にすると、年齢はランダムに決まります。","出生日期只用于计算年龄，不会保存，也不会发送到任何地方。选择保密时，年龄会随机决定。"],
+"랜덤 양 만들러 가기":["Make a random sheep","ランダムひつじを作りに行く","去做随机小羊"],
+"지금 끓이는 떡국":["The tteokguk you're cooking","いま作っているトックク","正在煮的年糕汤"],
+"복주머니 열기":["Open pouches","福袋を開ける","打开福袋"],
+"직접 고르기":["Choose myself","自分で選ぶ","自己选"],
+"한 번에 다 넣기":["Add everything","一気に全部入れる","一次全放"],
+"냄비 비우기":["Empty the pot","鍋を空にする","清空锅子"],
+"나이를 어떻게 먹을까요?":["How will you eat up the years?","どんなふうに年を取りますか？","想怎么长岁数？"],
+"평범하게 먹기":["Eat normally","ふつうに食べる","普通地吃"],
+"과감하게 먹기":["Eat boldly","思い切って食べる","豪迈地吃"],
+"나이 다시 정하기":["Change my age","年齢を決め直す","重新设定年龄"],
+"새해 덕담":["New Year's wish","新年のひとこと","新年祝福"],
+"덕담 하나 더 듣기":["Another wish","もうひとこと聞く","再听一句祝福"],
+"새 떡국 끓이기":["Cook a new bowl","新しいトッククを作る","再煮一碗新的"],
+"앞은 한국나이, 괄호 안은 만 나이예요. 떡국을 먹으면 둘 다 같이 늘어나는 건 재미로 보는 거고, 진짜 만 나이는 생일에 올라가요.":["The first number is your Korean age, where you start at 1 and gain a year every New Year. The one in brackets is your international age. Both going up here is just for fun. Your real international age changes on your birthday.","前は数え年（韓国の昔ながらの年齢）、かっこ内は満年齢です。トッククで両方とも増えるのはお遊びで、本当の満年齢は誕生日に上がります。","前面是虚岁（韩国传统年龄），括号里是周岁。吃年糕汤后两个都增加只是为了好玩，真正的周岁要到生日才会长。"],
+"떡국 결과 이미지":["Tteokguk result image","トックク結果の画像","年糕汤结果图片"],
+"이미지에 내 나이도 넣기":["Show my age in the image","画像に年齢も入れる","在图片中显示我的年龄"],
+"그릇":["Bowl","器","碗"],
+"백자":["White porcelain","白磁","白瓷"],
+"청자":["Celadon","青磁","青瓷"],
+"놋그릇":["Brass bowl","真鍮の器","黄铜碗"],
+"뚝배기":["Earthen pot","トゥッペギ（土鍋）","砂锅"],
+"옹기":["Onggi clay","甕器（オンギ）","陶碗"],
+"양은냄비":["Ramyeon pot","アルミ鍋","黄铝锅"],
+"꽃그릇":["Flower bowl","花柄の器","花碗"],
+"황금그릇":["Golden bowl","黄金の器","金碗"],
+"국물":["Broth","スープ","汤底"],
+"맑은 양지":["Clear beef","澄んだ牛だし","清炖牛肉"],
+"뽀얀 사골":["Milky bone","白濁牛骨","奶白牛骨"],
+"멸치":["Anchovy","煮干し","鳀鱼"],
+"얼큰":["Spicy","ピリ辛","香辣"],
+"들깨":["Perilla","えごま","紫苏籽"],
+"매생이":["Seaweed","青のり","海藻"],
+"카레":["Curry","カレー","咖喱"],
+"은하수":["Milky Way","天の川","银河"],
+"떡":["Tteok","餅","年糕"],
+"동그란 떡":["Round slices","丸い餅","圆片年糕"],
+"어슷떡":["Slanted slices","斜め切り餅","斜切年糕"],
+"조랭이떡":["Gourd-shaped","ひょうたん餅","葫芦年糕"],
+"하트떡":["Hearts","ハート餅","爱心年糕"],
+"별떡":["Stars","星形餅","星星年糕"],
+"엽전떡":["Old coins","古銭餅","铜钱年糕"],
+"무지개떡":["Rainbow","虹色餅","彩虹年糕"],
+"통가래떡":["Whole sticks","一本餅","整条年糕"],
+"동그란":["Round","丸餅","圆片"],
+"어슷":["Slanted","斜め餅","斜切"],
+"조랭이":["Gourd","ひょうたん餅","葫芦"],
+"하트":["Heart","ハート餅","爱心"],
+"별":["Star","星形餅","星星"],
+"엽전":["Coin","古銭餅","铜钱"],
+"무지개":["Rainbow","虹色餅","彩虹"],
+"통가래":["Whole-stick","一本餅","整条"],
+"건더기":["Main","具","主料"],
+"소고기":["Beef","牛肉","牛肉"],
+"만두":["Dumpling","餃子","饺子"],
+"굴":["Oyster","牡蠣","牡蛎"],
+"닭고기":["Chicken","鶏肉","鸡肉"],
+"두부":["Tofu","豆腐","豆腐"],
+"새우":["Shrimp","エビ","鲜虾"],
+"전복":["Abalone","アワビ","鲍鱼"],
+"통조림 햄":["Canned ham","缶詰ハム","午餐肉"],
+"달걀":["Egg","卵","鸡蛋"],
+"지단채":["Egg ribbons","錦糸卵","蛋皮丝"],
+"마름모 지단":["Egg diamonds","ひし形の卵","菱形蛋皮"],
+"반숙란":["Soft-boiled","半熟卵","溏心蛋"],
+"풀어 넣기":["Egg drop","溶き卵","蛋花"],
+"양 모양 지단":["Sheep-shaped","ひつじ形の卵","小羊蛋皮"],
+"메추리알":["Quail eggs","うずらの卵","鹌鹑蛋"],
+"달걀프라이":["Fried egg","目玉焼き","煎蛋"],
+"고명":["Garnish","飾り","点缀"],
+"김가루":["Seaweed flakes","刻み海苔","海苔碎"],
+"대파":["Green onion","長ねぎ","大葱"],
+"실고추":["Chili threads","糸唐辛子","辣椒丝"],
+"깨":["Sesame","ごま","芝麻"],
+"표고버섯":["Shiitake","しいたけ","香菇"],
+"치즈":["Cheese","チーズ","芝士"],
+"쑥갓":["Crown daisy","春菊","茼蒿"],
+"금가루":["Gold flakes","金粉","金箔"],
+"곁들임":["Side","おかず","小菜"],
+"배추김치":["Cabbage kimchi","白菜キムチ","辣白菜"],
+"동치미":["Radish water kimchi","トンチミ（水キムチ）","萝卜水泡菜"],
+"깍두기":["Radish kimchi","カクテキ","萝卜块泡菜"],
+"모둠전":["Savory pancakes","チヂミの盛り合わせ","煎饼拼盘"],
+"식혜":["Sweet rice drink","シッケ（甘酒風）","甜米露"],
+"귤":["Tangerines","みかん","橘子"],
+"잡채":["Japchae noodles","チャプチェ","韩式杂菜"],
+"약과":["Honey cookies","薬菓","韩式蜜饼"],
+"먹는 곳":["Place","場所","地点"],
+"방":["Room","部屋","房间"],
+"대청마루":["Wooden porch","縁側","木地板廊"],
+"눈 온 마당":["Snowy yard","雪の庭","雪后庭院"],
+"구름 위":["On the clouds","雲の上","云端"],
+"바닷가":["Beach","海辺","海边"],
+"우주":["Space","宇宙","宇宙"],
+"부엌":["Kitchen","台所","厨房"],
+"바닷속":["Under the sea","海の中","海底"],
+"새해에는 웃을 일이 떡국처럼 가득하길 바라요.":["May your new year be as full of laughter as a bowl of tteokguk.","新年は、トッククの器みたいに笑顔でいっぱいになりますように。","愿新的一年，欢笑像这碗年糕汤一样满满当当。"],
+"아픈 데 없이, 걱정 없이, 건강한 한 해 보내세요.":["Wishing you a healthy year with no aches and no worries.","痛みも心配もない、健康な一年をお過ごしください。","愿你无病无忧，健健康康过一年。"],
+"하는 일마다 술술 풀리는 한 해 되세요.":["May everything you do go smoothly in the new year.","何をしても、すいすいうまくいく一年になりますように。","愿你新的一年事事顺利。"],
+"올해 고생한 만큼 내년에는 더 많이 행복하세요.":["You worked hard this year. May next year be even happier.","今年がんばった分、来年はもっともっと幸せになってください。","今年辛苦了，愿明年加倍幸福。"],
+"바라던 일이 하나씩 이루어지는 한 해가 되길 응원해요.":["I'm cheering for your wishes to come true, one by one.","願いがひとつずつ叶う一年になるよう、応援しています。","为你加油，愿你的愿望一个一个实现。"],
+"좋은 사람들과 따뜻한 밥 자주 먹는 한 해 되세요.":["May you share many warm meals with good people in the new year.","大好きな人たちと、あたたかいごはんをたくさん食べる一年になりますように。","愿你新的一年常和合得来的人一起吃热乎乎的饭。"],
+"서두르지 않아도 괜찮아요. 새해에도 나답게 가요.":["There's no need to rush. Keep being yourself in the new year.","急がなくても大丈夫。新年も自分らしくいきましょう。","不用着急，新的一年也按自己的步调走吧。"],
+"떡국처럼 든든하고 따뜻한 새해 보내세요.":["Have a new year as warm and filling as tteokguk.","トッククのように、おなかも心もあたたかい新年をお過ごしください。","愿你的新年像年糕汤一样温暖又踏实。"],
+"작은 행복을 자주 만나는 한 해가 되길 바라요.":["May you run into small joys often in the new year.","小さな幸せにたくさん出会える一年になりますように。","愿你新的一年常常遇见小小的幸福。"],
+"새해에는 잠도 푹 자고 마음도 편안하세요.":["May you sleep deeply and feel at peace in the new year.","新年はぐっすり眠れて、心もおだやかでありますように。","愿你新的一年睡得香，心也安。"],
+"뜻밖의 좋은 소식이 자주 찾아오길 바라요.":["May unexpected good news find you often.","思いがけない良い知らせがたくさん届きますように。","愿意想不到的好消息常常来敲门。"],
+"가래떡처럼 길고 튼튼하게, 오래오래 건강하세요.":["Like a long stick of rice cake, may your health be long and strong.","長い餅のように、末長く丈夫で健康でいてください。","愿你像长长的年糕条一样，健康又长久。"],
+"지갑은 두둑하고 마음은 넉넉한 한 해 되세요.":["May your wallet be full and your heart generous in the new year.","財布はふっくら、心はゆったりの一年になりますように。","愿你新的一年钱包鼓鼓，心里宽宽。"],
+"잘 먹고 잘 쉬는 게 최고예요. 새해에도 꼭 챙겨요.":["Eating well and resting well matter most. Keep it up in the new year.","よく食べて、よく休むのがいちばん。新年も忘れずに。","吃好睡好最重要，新的一年也别忘了。"],
+"지금까지도 잘해 왔어요. 새해에는 더 잘될 거예요.":["You've done well so far. The new year will be even better.","これまでもよくやってきました。新年はもっとうまくいきますよ。","你一直都做得很好，新的一年会更好。"],
+"가족 모두 건강하고 웃음이 끊이지 않는 한 해 되세요.":["May your whole family be healthy and never stop laughing.","家族みんなが健康で、笑いの絶えない一年になりますように。","愿全家健康，欢笑不断。"],
+"아직은 떡국이 더 필요한 사람":["Someone who still needs more tteokguk","まだまだトッククが足りない人","还需要多吃几碗年糕汤的人"],
+"동네 느티나무와 말 놓는 사이":["On first-name terms with the old village tree","村の大ケヤキとタメ口の仲","和村口老榉树称兄道弟的人"],
+"떡 하나 얻어먹던 호랑이의 선배":["Senior to the tiger who came asking for rice cakes","「餅をひとつくれ」と言った虎の先輩","比童话里讨年糕吃的老虎还年长的前辈"],
+"이무기의 고민 상담사":["Counselor to a serpent who dreams of being a dragon","龍になりたい大蛇の相談役","想成龙的大蟒的知心顾问"],
+"산신령 모임의 막내":["The youngest in the mountain spirits' club","山の神さまの会の末っ子","山神聚会里最小的一位"],
+"꼬리 다섯 달린 여우의 동창":["Classmate of the five-tailed fox","五尾のキツネの同級生","五尾狐的老同学"],
+"은행나무 할아버지의 오랜 친구":["Old friend of Grandpa Ginkgo","イチョウじいさんの古い友人","银杏树爷爷的老朋友"],
+"도깨비 마을 반장":["Block captain of the goblin village","トッケビ（韓国の鬼）村の班長","韩国鬼怪村的小组长"],
+"바닷속 거북이의 술래잡기 친구":["The sea turtle's tag partner","海ガメの鬼ごっこ仲間","海龟玩抓人游戏的伙伴"],
+"꼬리 아홉까지 하나 남은 여우":["A fox just one tail short of nine","九尾まであと一本のキツネ","离九尾只差一条的狐狸"],
+"천 년 묵은 떡국 신선":["The thousand-year-old tteokguk sage","千年もののトックク仙人","修炼千年的年糕汤神仙"],
+"달토끼에게 떡방아를 가르친 스승":["The one who taught the moon rabbit to pound rice cakes","月のうさぎに餅つきを教えた師匠","教会月兔捣年糕的师父"],
+"우주에서 떡국을 가장 많이 먹은 존재":["The greatest tteokguk eater in the universe","宇宙でいちばんトッククを食べた存在","全宇宙吃年糕汤最多的存在"],
+"새해 복":["Happy","すてきな","新年"],
+"많이 받으세요":["New Year!","新年を！","快乐"],
+"{k}살(만 {m}살)":["{k} in Korean age ({m} international)","{k}歳（満{m}歳）","{k}岁（周岁{m}）"],
+"떡국":["tteokguk","トックク","年糕汤"],
+"떡국 한 상":["A table with tteokguk","トッククの食卓","一桌年糕汤"],
+"아직 맹물이에요":["Just plain water so far","まだただのお湯です","现在还是白开水"],
+"비밀 손님 · {a}":["Secret guest · {a}","秘密のお客さま・{a}","神秘客人 · {a}"],
+"지금 {a}":["Now {a}","いま {a}","现在{a}"],
+"고정하면 한 번에 넣어도 안 바뀌어요":["Locked items stay the same when you add everything","固定すると、一気に入れても変わりません","锁定后，一次全放时也不会改变"],
+"떡국이 다 끓었어요. 식기 전에 드세요!":["Your tteokguk is ready. Eat it while it's hot!","トッククができました。冷めないうちにどうぞ！","年糕汤煮好了，趁热吃吧！"],
+"재료를 {c}개 더 넣으면 먹을 수 있어요.":["Add {c#more item/more items} and you can eat.","あと{c}つ入れると食べられます。","再放{c}样就可以吃了。"],
+"복주머니를 골라 {n:을/를} 정해요":["Pick a pouch for: {n}","福袋を選んで「{n}」を決めます","选个福袋决定：{n}"],
+"{n:을/를} 직접 골라요":["Choose: {n}","「{n}」を自分で選びます","自己选择：{n}"],
+"{c}번 복주머니":["Pouch {c}","福袋{c}","第{c}个福袋"],
+"떡국 완성! 아래에서 나이를 먹어요":["Tteokguk's ready! Eat it below","トックク完成！下で食べて年を取りましょう","年糕汤完成！在下面吃掉它长一岁吧"],
+"년, 월, 일을 모두 골라 주세요. 알려 주기 싫으면 비밀로 하셔도 돼요.":["Please choose the year, month and day. You can also keep it secret.","年・月・日をすべて選んでください。秘密にしても大丈夫です。","请选好年、月、日。不想说的话，也可以保密。"],
+"{y}년 {m}월에는 {d}일이 없어요.":["There is no day {d} in {y}/{m}.","{y}年{m}月に{d}日はありません。","{y}年{m}月没有{d}日。"],
+"아직 태어나지 않은 날이에요.":["That date is still in the future.","まだ来ていない日付です。","这一天还没有到来。"],
+"후루룩…":["Slurp…","ずるずる…","呼噜呼噜…"],
+"쫄깃쫄깃…":["Chewy, chewy…","もちもち…","软软糯糯…"],
+"꿀꺽!":["Gulp!","ごくん！","咕咚！"],
+"떡국 먹는 중":["Eating tteokguk","トッククを食べています","正在吃年糕汤"],
+"{y}년 {m}월 {d}일":["{y}/{m}/{d}","{y}年{m}月{d}日","{y}年{m}月{d}日"],
+"{y}년":["the year {y}","{y}年","{y}年"],
+"기원전 {y}년":["{y} BC","紀元前{y}年","公元前{y}年"],
+"비밀 나이 {a}":["a secret {a}","秘密の年齢{a}","秘密年龄{a}"],
+"{c}그릇째 뚝딱":["Bowl no. {c}, all gone","{c}杯目をぺろり","第{c}碗吃光光"],
+"{n}살 먹었어요!":["{n#year/years} eaten!","{n}歳、年を取りました！","长了{n}岁！"],
+"과감한 한 그릇이었어요. {f}에서 한 그릇 만에 {n}살을 먹어서 <b>이제 {a}입니다.</b>":["That was a bold bowl. You went from {f} and ate up {n#year/years} in one sitting. <b>Now you are {a}.</b>","思い切った一杯でした。{f}から、たった一杯で{n}歳も年を取って、<b>いまは{a}です。</b>","真是豪迈的一碗。从{f}开始，一碗就长了{n}岁，<b>现在是{a}。</b>"],
+"오늘({d}) 기준으로 {f}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 {a}입니다.</b>":["As of today ({d}), you were {f}. You finished a bowl of tteokguk and gained exactly one year. <b>Now you are {a}.</b>","今日（{d}）の時点では{f}でしたが、トッククを一杯食べてちょうど1歳年を取り、<b>いまは{a}です。</b>","以今天（{d}）来算，你原本是{f}。吃完一碗年糕汤，正好长了1岁，<b>现在是{a}。</b>"],
+"{f}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 {a}입니다.</b>":["You were {f}. You finished a bowl of tteokguk and gained exactly one year. <b>Now you are {a}.</b>","{f}でしたが、トッククを一杯食べてちょうど1歳年を取り、<b>いまは{a}です。</b>","你原本是{f}。吃完一碗年糕汤，正好长了1岁，<b>现在是{a}。</b>"],
+"{a}살이면 {y}에 태어난 셈이에요. 당신은 이제 ‘{t}’!":["At {a}, it's as if you were born in {y}. Your new title: “{t}”!","{a}歳なら、{y}に生まれた計算です。あなたはもう「{t}」！","{a}岁的话，相当于出生在{y}。你现在是“{t}”！"],
+"진짜 나이는 비밀로 해 둘게요.":["Your real age stays a secret.","本当の年齢は秘密にしておきますね。","你的真实年龄，我会保密的。"],
+"오늘만 {c}그릇째예요. 배부르지 않아요?":["That's {c} bowls today. Aren't you full?","今日だけで{c}杯目です。おなかいっぱいじゃないですか？","今天已经是第{c}碗了，还不饱吗？"],
+"오늘이 생일이네요. 축하해요!":["It's your birthday today. Congratulations!","今日が誕生日なんですね。おめでとうございます！","今天是你的生日，祝你生日快乐！"],
+"다음 생일까지 {c}일 남았어요.":["{c#day/days} until your next birthday.","次の誕生日まであと{c}日です。","距离下一个生日还有{c}天。"],
+"한 그릇 더":["One more bowl","もう一杯","再来一碗"],
+"이번엔 평범하게 먹기":["Eat normally this time","今度はふつうに食べる","这次普通地吃"],
+"이번엔 과감하게 먹기":["Eat boldly this time","今度は思い切って食べる","这次豪迈地吃"],
+"이제 {a}입니다":["Now {a}","いまは{a}です","现在是{a}"],
+"떡국 {c}그릇 뚝딱":["{c#bowl/bowls} of tteokguk, all gone","トックク{c}杯をぺろり","吃光了{c}碗年糕汤"],
+"이미지를 다시 만들지 못했어요.":["Couldn't remake the image.","画像を作り直せませんでした。","图片重新生成失败。"],
+"떡국 링크를 복사했어요. 나이는 들어가지 않아요.":["Tteokguk link copied. Your age isn't included.","トッククのリンクをコピーしました。年齢は含まれません。","年糕汤链接已复制，不包含你的年龄。"]};
+const LANGS=['ko','en','ja','zh'],LKEY='ton-new-year-lang';
+let lang=(()=>{try{const v=localStorage.getItem(LKEY);if(LANGS.includes(v))return v}catch{}const N=navigator.languages||[navigator.language||'ko'];if(N.some(l=>/^ko/i.test(l)))return'ko';for(const l of N){const v=l.slice(0,2).toLowerCase();if(LANGS.includes(v))return v}return'en'})();
+const josa=(w,ab)=>{const[a,b]=ab.split('/'),c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
+const $t=(k,v={})=>(lang==='ko'?k:DICT[k]?.[LANGS.indexOf(lang)-1]??k).replace(/\{(\w+)(?:([:#])([^}]*))?\}/g,(_,n,m,x)=>{if(!(n in v))return _;const w=String(v[n]);return!m?w:m===':'?(lang==='ko'?josa(w,x):w):w+' '+x.split('/')[+w===1?0:1]});
+const LOC=[],loc=o=>{for(const k in o){const v=o[k];if(typeof v==='string'){if(DICT[v])LOC.push([o,k,v])}else if(v&&typeof v==='object')loc(v)}};
+const STATIC=[];{const w=document.createTreeWalker(document.body,5);for(let n;n=w.nextNode();){if(n.nodeType===3){const s=n.data.trim();if(DICT[s])STATIC.push([n,'data',s])}else for(const a of['aria-label','title','placeholder','alt'])if(DICT[n.getAttribute(a)])STATIC.push([n,a,n.getAttribute(a)])}}
+const PAGE=document.title,FONTS={"ko": {"ft": "\"Yeon Sung\",\"Gowun Dodum\",sans-serif", "fb": "\"Gowun Dodum\",\"Noto Sans KR\",sans-serif"}, "en": {"ft": "\"Yeon Sung\",sans-serif", "fb": "\"Gowun Dodum\",sans-serif"}, "ja": {"ft": "\"Yusei Magic\",\"Noto Sans JP\",\"Hiragino Sans\",\"Yu Gothic\",Meiryo,sans-serif", "fb": "\"Noto Sans JP\",\"Hiragino Sans\",\"Yu Gothic\",Meiryo,sans-serif", "css": "family=Yusei+Magic"}, "zh": {"ft": "\"ZCOOL KuaiLe\",\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif", "fb": "\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif", "css": "family=ZCOOL+KuaiLe"}};
+const F=k=>(FONTS[lang]||FONTS.ko)[k],Num=n=>n.toLocaleString({ko:'ko-KR',en:'en-US',ja:'ja-JP',zh:'zh-CN'}[lang]);
+function applyLang(){const h=document.documentElement;h.lang=lang==='zh'?'zh-Hans':lang;document.title=$t(PAGE);
+ if(F('css')&&!document.getElementById('font-'+lang)){const l=document.createElement('link');l.id='font-'+lang;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+F('css')+'&display=swap';document.head.append(l)}
+ for(const k in FONTS.ko)if(k!=='css')h.style.setProperty('--'+k,F(k));
+ STATIC.forEach(([n,a,s])=>{if(a==='data')n.data=$t(s);else n.setAttribute(a,$t(s))});LOC.forEach(([o,k,s])=>o[k]=$t(s));
+ document.querySelectorAll('select.lang').forEach(x=>x.value=lang)}
+document.querySelectorAll('select.lang').forEach(x=>x.onchange=()=>{if(busy){x.value=lang;return}lang=x.value;try{localStorage.setItem(LKEY,lang)}catch{}relang()});
+
 // ───────── 재료 ─────────
 const PARTS=[
  {k:'bowl',n:'그릇',o:['백자','청자','놋그릇','뚝배기','옹기','양은냄비','꽃그릇','황금그릇']},
@@ -175,56 +405,63 @@ function bowl(s,full=1,only,newk){
  const b=BOWL[s.bowl??0],id='s'+(++uid),br=s.broth,a=(k,x)=>k===newk?`<g class="drop">${x}</g>`:x,sy=CY+(1-full)*46,sc=.62+.38*full;
  const inn=full>0?`<g transform="translate(0 ${sy-CY})"><g transform="translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})">`+(br!==undefined||!only?E(CX,CY,206,91,(BR[br]||['#dfeef0','#eff8f8'])[0])+E(CX,CY-3,196,83,(BR[br]||['#dfeef0','#eff8f8'])[1])+(br===3?[[290,370],[500,440],[540,376],[330,448],[430,340]].map(([x,y])=>E(x,y,13,5,'#c2361c')).join(''):br===5?L('M240 400q30 -20 50 4t50 -6t54 6t50 -8t50 6t50 -6M280 440q40 -16 60 2t60 -4t70 2M290 356q40 12 70 -4t70 6t60 -4','#3f6b42',6):br===7?[...Array(26)].map((_,i)=>{const[x,y]=spots(26,1.05)[i];return E(+x.toFixed(),+y.toFixed(),i%5?2.400:4.5,i%5?2.400:4.5,i%3?'#fff':'#ffe08a')}).join('')+L('M250 420Q400 330 550 380','#b79cf0',12,'opacity=".5"'):br===4?[...Array(24)].map((_,i)=>{const[x,y]=spots(24,1)[i];return E(+x.toFixed(),+y.toFixed(),3,2,'#8f7350')}).join(''):br<3?[[262,392],[520,436],[546,384],[310,446]].map(([x,y])=>E(x,y,12,5,'none','stroke="#fff" stroke-width="3" opacity=".8"')).join(''):''):'')
   +(full>.5?(s.tteok!==undefined?a('tteok',tteok(s.tteok)):'')+(s.main!==undefined?a('main',MAIN[s.main]()):'')+(s.egg!==undefined?a('egg',EGG[s.egg]()):'')+(s.top!==undefined?a('top',TOP[s.top]()):''):(s.tteok!==undefined&&s.tteok<7?[[340,390],[440,410],[400,376]].map(([x,y],i)=>G(x,y,1,TT(s.tteok,i))).join(''):''))+'</g></g>'
-  :E(CX,CY+30,168,62,b.s,'opacity=".35"')+`<g text-anchor="middle" font-size="42" fill="${(s.bowl===3||s.bowl===4)?'#f6dc96':'#c93f28'}" font-family="'Yeon Sung',serif"><text x="${CX}" y="${CY+22}">새해 복</text><text x="${CX}" y="${CY+64}">많이 받으세요</text></g>`+L('M246 418q8 10 20 12M540 434q10 -4 14 -12','#fff8',5);
+  :E(CX,CY+30,168,62,b.s,'opacity=".35"')+`<g text-anchor="middle" font-size="42" fill="${(s.bowl===3||s.bowl===4)?'#f6dc96':'#c93f28'}" style="font-family:var(--ft)"><text x="${CX}" y="${CY+22}">${$t('새해 복')}</text><text x="${CX}" y="${CY+64}">${$t('많이 받으세요')}</text></g>`+L('M246 418q8 10 20 12M540 434q10 -4 14 -12','#fff8',5);
  const body='M170 400C176 520 280 588 400 588S624 520 630 400Z';
  return(b.pot?b.d():'')+E(400,596,130,24,'#0003')+R(320,572,160,26,b.s,10)+(s.bowl===3?b.d().split('<path')[0]:'')+`<clipPath id="${id}"><path d="${body}"/></clipPath>`+P(body,b.s)+`<g clip-path="url(#${id})">${P(body,b.o,'transform="translate(-26 -16)"')}${b.d()}</g>`+E(CX,CY,230,112,b.r)+`<clipPath id="${id}i"><ellipse cx="${CX}" cy="${CY+2}" rx="212" ry="98"/></clipPath>`+E(CX,CY+2,212,98,b.i)+`<g clip-path="url(#${id}i)">${full>=1?'':inn}</g>`+(full>=1?inn:'')}
 const steam=`<g class="steam">${L('M320 268q-22 -28 0 -54t0 -56M400 248q-24 -30 0 -60t0 -60M480 268q-22 -28 0 -54t0 -56','#fff',13,'opacity=".62"')}</g>`;
-const art=(s,full=1,newk)=>`<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="떡국 한 상">${BG[s.bg??0]()}${table()}${bowl(s,full,0,newk)}${s.side!==undefined?`<g${newk==='side'?' class="drop"':''}>${G(212,652,1.05,SIDE[s.side]())}</g>`:''}${spoon}${full>.9?steam:''}</svg>`;
+const art=(s,full=1,newk)=>`<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${$t('떡국 한 상')}">${BG[s.bg??0]()}${table()}${bowl(s,full,0,newk)}${s.side!==undefined?`<g${newk==='side'?' class="drop"':''}>${G(212,652,1.05,SIDE[s.side]())}</g>`:''}${spoon}${full>.9?steam:''}</svg>`;
 const icon=(k,v)=>k==='bg'?`<svg viewBox="100 0 600 460" aria-hidden="true">${BG[v]()}</svg>`:k==='side'?`<svg viewBox="-90 -54 180 138" aria-hidden="true">${SIDE[v]()}</svg>`:`<svg viewBox="${k==='bowl'||k==='broth'?'100 260 600 460':'190 316 420 322'}" aria-hidden="true">${`<g transform="translate(0 60)">${k==='bowl'?bowl({bowl:v},1,1):bowl({bowl:0,broth:k==='broth'?v:0,[k]:v})}</g>`}</svg>`;
 // 복주머니: [바탕, 그늘, 끈, 무늬]
 const PC=[['#d2452e','#a32f1c','#f2bd45','#ffe3a0'],['#2f5a8c','#1f3f66','#f2bd45','#cfe0f2'],['#f0b43a','#c58a1c','#c93f28','#fff2c4'],['#4f8f78','#376b58','#f2bd45','#d6ecd9'],['#d9709a','#ad4c74','#ffe08a','#ffe0ec']];
-const POUCH=i=>{const[c,d,k,m]=PC[i%5];return`<svg viewBox="0 0 180 138" aria-hidden="true">${E(90,127,52,9,'#0002')}${P('M66 40C54 26 56 14 64 8C72 16 78 10 84 5C88 12 94 12 98 5C104 10 110 15 118 8C126 15 126 27 114 40Z',d)}${P('M70 40C62 28 64 18 68 14C76 20 82 15 85 11C89 17 93 17 97 11C102 16 106 18 112 14C117 20 117 29 110 40Z',c)}${P('M66 42C34 58 24 92 36 114C48 131 132 131 144 114C156 92 146 58 114 42Z',c)}${P('M114 42C146 58 156 92 144 114C136 125 112 128 96 127C130 112 128 70 100 42Z',d)}${L('M50 74Q42 88 45 102','#fff',6,'opacity=".35"')}${E(86,88,24,24,m)}<text x="86" y="100" text-anchor="middle" font-size="34" fill="${d}" font-family="'Yeon Sung',serif">복</text>${L('M62 42Q90 52 118 42',k,8)}${L('M112 44Q132 46 136 62M116 42Q140 40 150 52',k,4.5)}${E(137,66,6,8,k)}${E(153,56,6,7,k)}${E(113,43,7,6,k)}</svg>`};
+const POUCH=i=>{const[c,d,k,m]=PC[i%5];return`<svg viewBox="0 0 180 138" aria-hidden="true">${E(90,127,52,9,'#0002')}${P('M66 40C54 26 56 14 64 8C72 16 78 10 84 5C88 12 94 12 98 5C104 10 110 15 118 8C126 15 126 27 114 40Z',d)}${P('M70 40C62 28 64 18 68 14C76 20 82 15 85 11C89 17 93 17 97 11C102 16 106 18 112 14C117 20 117 29 110 40Z',c)}${P('M66 42C34 58 24 92 36 114C48 131 132 131 144 114C156 92 146 58 114 42Z',c)}${P('M114 42C146 58 156 92 144 114C136 125 112 128 96 127C130 112 128 70 100 42Z',d)}${L('M50 74Q42 88 45 102','#fff',6,'opacity=".35"')}${E(86,88,24,24,m)}<text x="86" y="100" text-anchor="middle" font-size="34" fill="${d}" style="font-family:var(--ft)">${$t('복')}</text>${L('M62 42Q90 52 118 42',k,8)}${L('M112 44Q132 46 136 62M116 42Q140 40 150 52',k,4.5)}${E(137,66,6,8,k)}${E(153,56,6,7,k)}${E(113,43,7,6,k)}</svg>`};
 
+const TA=['동그란','어슷','조랭이','하트','별','엽전','무지개','통가래'];
 // ───────── 상태 ─────────
+function relang(){const k=HELLO.indexOf(hi);applyLang();hi=HELLO[k<0?0:k];if($('aerr').textContent)$('aerr').textContent='';$('pic').innerHTML=art({bowl:0,broth:1,tteok:0,main:1,egg:1,top:0,side:0,bg:2});if(view==='cook'){draw();slots();lids()}else if(view==='res')result()}
+[PARTS,HELLO,TITLE,TA].forEach(loc);
 let S={p:{},lock:{},cur:0,mode:0},A=null,hist=[],busy=false,timer=0,order=[],hi=HELLO[0],shot=null,view='intro';
 // A(나이)는 저장하지 않음. age: 한국나이, man: 만 나이. 떡국을 먹으면 둘 다 같은 만큼 늘어남
-const both=(k,m)=>`${N(k)}살(만 ${N(m)}살)`;
+const both=(k,m)=>$t('{k}살(만 {m}살)',{k:N(k),m:N(m)});
 const KEY='random-tteokguk-v1',keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const now=()=>new Date(),Yr=()=>now().getFullYear(),N=n=>n.toLocaleString('ko-KR'),push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
+const now=()=>new Date(),Yr=()=>now().getFullYear(),N=Num,push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
 const done=()=>PARTS.every(p=>S.p[p.k]!==undefined),count=()=>PARTS.filter(p=>S.p[p.k]!==undefined).length,next=()=>{for(let i=1;i<=8;i++){const j=(S.cur+i)%8;if(S.p[PARTS[j].k]===undefined)return j}return-1};
-const obj=w=>{const c=(w.charCodeAt(w.length-1)-44032)%28;return w+(c>0?'을':'를')};
 const pn=(k,v=S.p[k])=>PARTS.find(p=>p.k===k).o[v];
-const TA=['동그란','어슷','조랭이','하트','별','엽전','무지개','통가래'];
-const soupName=()=>{const p=S.p,w=[p.broth!==undefined?pn('broth'):'',p.tteok!==undefined?TA[p.tteok]:'',p.main!==undefined?pn('main'):''].filter(Boolean);return w.length?w.join(' ')+' 떡국':'아직 맹물이에요'};
+// 떡국 이름은 언어마다 어순이 달라 따로 조립
+const soupName=()=>{const p=S.p,b=p.broth!==undefined?pn('broth'):'',k=p.tteok!==undefined?TA[p.tteok]:'',m=p.main!==undefined?pn('main'):'',lo=x=>x==='Milky Way'?x:x.toLowerCase();if(!b&&!k&&!m)return $t('아직 맹물이에요');
+ return{ko:()=>[b,k,m].filter(Boolean).join(' ')+' '+$t('떡국'),en:()=>(m?m+' tteokguk':'Tteokguk')+(k?` with ${lo(k)} rice cakes`:'')+(b?` in ${lo(b)} broth`:''),ja:()=>(b?b+'スープの':'')+[k,m].filter(Boolean).join('と')+(k||m?'の':'')+'トックク',zh:()=>(b?b+'汤底 · ':'')+m+k+'年糕汤'}[lang]()};
+// 손가락으로 밀고 있거나 스크롤이 움직이는 중인지 (화면을 갈아 끼우면 스크롤이 끊기는 휴대폰이 있음)
+let fing=0,fingAt=0,movedAt=0;for(const k of['touchstart','touchend','touchcancel'])addEventListener(k,e=>{fing=e.touches.length;fingAt=Date.now()},{passive:true,capture:true});addEventListener('scroll',()=>movedAt=Date.now(),{passive:true});
+const moving=()=>(fing>0&&Date.now()-fingAt<4000)||Date.now()-movedAt<250;
+const later=(f,ms)=>{const q=()=>{if(moving()){timer=setTimeout(q,150);return}f()};timer=setTimeout(q,ms)};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const side=()=>$('stage').offsetWidth<innerWidth*.8;
-function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(!side())$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?(A.secret?'비밀 손님 · ':'지금 ')+both(A.age,A.man):''}
+function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(!side())$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?$t(A.secret?$t('비밀 손님 · {a}'):$t('지금 {a}'),{a:both(A.age,A.man)}):''}
 function slots(){
- $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${p.n} 고정" title="고정하면 한 번에 넣어도 안 바뀌어요" ${v===undefined||busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
+ $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${$t('{n} 고정',{n:p.n})}" title="${$t('고정하면 한 번에 넣어도 안 바뀌어요')}" ${v===undefined||busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
  [0,1].forEach(i=>{$('t'+i).setAttribute('aria-pressed',S.mode===i);$('t'+i).disabled=busy});
  for(const b of['all','reset','again'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('e0').disabled=$('e1').disabled=busy||!done();
- $('ehint').textContent=done()?'떡국이 다 끓었어요. 식기 전에 드세요!':`재료를 ${8-count()}개 더 넣으면 먹을 수 있어요.`}
-function lids(){clearTimeout(timer);const p=PARTS[S.cur];$('msg').textContent=`${S.cur+1}/${PARTS.length} `+(S.mode?`${obj(p.n)} 직접 골라요`:`복주머니를 골라 ${obj(p.n)} 정해요`);order=mix(p.o.map((_,i)=>i));
- $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):order.map((_,i)=>`<button data-pick="${i}" aria-label="${i+1}번 복주머니"><span><span class="in"></span><span class="lid">${POUCH(i)}</span></span><em style="font-style:normal;min-height:19px"></em></button>`).join('');
+ $('ehint').textContent=done()?$t('떡국이 다 끓었어요. 식기 전에 드세요!'):$t('재료를 {c}개 더 넣으면 먹을 수 있어요.',{c:8-count()})}
+function lids(){clearTimeout(timer);const p=PARTS[S.cur];$('msg').textContent=`${S.cur+1}/${PARTS.length} `+(S.mode?$t('{n:을/를} 직접 골라요',{n:p.n}):$t('복주머니를 골라 {n:을/를} 정해요',{n:p.n}));order=mix(p.o.map((_,i)=>i));
+ $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):order.map((_,i)=>`<button data-pick="${i}" aria-label="${$t('{c}번 복주머니',{c:i+1})}"><span><span class="in"></span><span class="lid">${POUCH(i)}</span></span><em style="font-style:normal;min-height:19px"></em></button>`).join('');
  $('lids').querySelectorAll('.in').forEach(x=>x.innerHTML='<svg viewBox="0 0 180 138"></svg>')}
 const told=(p,v)=>`${p.o[v]}!`;
 $('lids').onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.disabled)return;const p=PARTS[S.cur];clearTimeout(timer);
  if(b.dataset.man){const v=+b.dataset.man;push();S.p[p.k]=v;keep();draw(1,p.k);slots();lids();$('msg').textContent=told(p,v);$('lids').querySelector(`[data-man="${v}"]`).focus();return}
  const v=order[+b.dataset.pick];busy=true;slots();b.querySelector('.in').innerHTML=icon(p.k,v);b.querySelector('em').textContent=p.o[v];b.classList.add('open');$('lids').querySelectorAll('button').forEach(x=>x.disabled=true);
- setTimeout(()=>{push();S.p[p.k]=v;busy=false;keep();draw(1,p.k);slots();$('msg').textContent=told(p,v);const j=next();timer=setTimeout(()=>{if(j>=0){S.cur=j;keep();slots();lids()}else{lids();$('msg').textContent='떡국 완성! 아래에서 나이를 먹어요'}},j<0?1900:1500)},calm()?30:620)};
+ setTimeout(()=>{push();S.p[p.k]=v;busy=false;keep();draw(1,p.k);slots();$('msg').textContent=told(p,v);const j=next();later(()=>{if(j>=0){S.cur=j;keep();slots();lids()}else{lids();$('msg').textContent=$t('떡국 완성! 아래에서 나이를 먹어요')}},j<0?1900:1500)},calm()?30:620)};
 $('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}S.cur=+b.dataset.i;keep();slots();lids();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-(side()?0:$('stage').offsetHeight)-6,behavior:calm()?'auto':'smooth'})};
 [0,1].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();lids()});
-$('all').onclick=()=>{clearTimeout(timer);const f=PARTS.filter(p=>!S.lock[p.k]);if(!f.length){$('msg').textContent='모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요';return}push();busy=true;let t=0;
- const go=()=>{if(t<f.length){S.p[f[t].k]=rnd(f[t].o.length);draw(1,f[t].k);slots();t++;setTimeout(go,calm()?0:190)}else{busy=false;keep();slots();lids();$('msg').textContent='떡국 완성! 아래에서 나이를 먹어요'}};go()};
+$('all').onclick=()=>{clearTimeout(timer);const f=PARTS.filter(p=>!S.lock[p.k]);if(!f.length){$('msg').textContent=$t('모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요');return}push();busy=true;let t=0;
+ const go=()=>{if(t<f.length){S.p[f[t].k]=rnd(f[t].o.length);draw(1,f[t].k);if(!t||!moving())slots();t++;setTimeout(go,calm()?0:190)}else{busy=false;keep();slots();lids();$('msg').textContent=$t('떡국 완성! 아래에서 나이를 먹어요')}};go()};
 $('undo').onclick=()=>{if(!hist.length)return;S.p=JSON.parse(hist.pop());keep();draw();slots();lids()};
 $('reset').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();draw();slots();lids()};
 
 // ───────── 나이 ─────────
 const opt=(a,b,s)=>{let o='';for(let i=a;s>0?i<=b:i>=b;i+=s)o+=`<option>${i}</option>`;return o};
-$('by').innerHTML='<option value="">선택</option>'+opt(Yr(),Yr()-120,-1);$('bm').innerHTML='<option value="">선택</option>'+opt(1,12,1);$('bd').innerHTML='<option value="">선택</option>'+opt(1,31,1);
+$('by').innerHTML='<option value=""></option>'+opt(Yr(),Yr()-120,-1);$('bm').innerHTML='<option value=""></option>'+opt(1,12,1);$('bd').innerHTML='<option value=""></option>'+opt(1,31,1);
 $('af').onsubmit=e=>{e.preventDefault();const y=+$('by').value,m=+$('bm').value,d=+$('bd').value;
- if(!y||!m||!d){$('aerr').textContent='년, 월, 일을 모두 골라 주세요. 알려 주기 싫으면 비밀로 하셔도 돼요.';return}
- const b=new Date(y,m-1,d),t=now(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(b.getMonth()!==m-1){$('aerr').textContent=`${y}년 ${m}월에는 ${d}일이 없어요.`;return}if(b>T){$('aerr').textContent='아직 태어나지 않은 날이에요.';return}
+ if(!y||!m||!d){$('aerr').textContent=$t('년, 월, 일을 모두 골라 주세요. 알려 주기 싫으면 비밀로 하셔도 돼요.');return}
+ const b=new Date(y,m-1,d),t=now(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(b.getMonth()!==m-1){$('aerr').textContent=$t('{y}년 {m}월에는 {d}일이 없어요.',{y,m,d});return}if(b>T){$('aerr').textContent=$t('아직 태어나지 않은 날이에요.');return}
  let man=T.getFullYear()-y;let nb=new Date(T.getFullYear(),m-1,d);if(nb>T)man--;else if(+nb!==+T)nb=new Date(T.getFullYear()+1,m-1,d);
  begin({age:T.getFullYear()-y+1,man,secret:false,dday:Math.round((nb-T)/864e5)})};
 $('secret').onclick=()=>{const a=2+rnd(98);begin({age:a,man:a-1-rnd(2),secret:true})};
@@ -232,67 +469,67 @@ function begin(a){A={...a,bowls:0};$('aerr').textContent='';go('cook')}
 function go(v){view=v;$('intro').hidden=v!=='intro';$('cook').hidden=v==='intro';$('make').hidden=v==='res';$('res').hidden=v!=='res';if(v==='cook'){draw();slots();lids()}scrollTo(0,0)}
 $('again').onclick=$('again2').onclick=()=>{if(!busy){clearTimeout(timer);A=null;$('by').value=$('bm').value=$('bd').value='';go('intro')}};
 function eat(kind){if(busy||!A||!done())return;clearTimeout(timer);busy=true;slots();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=true;
- const T=calm()?20:520,say=['후루룩…','쫄깃쫄깃…','꿀꺽!'];$('who').textContent='';if(view==='res')draw(1);
- [.8,.45,0].forEach((f,i)=>setTimeout(()=>{draw(f);$('soup').textContent=say[i];$('who').textContent='떡국 먹는 중'},T*(i+.6)));
- setTimeout(()=>{const got=kind?1+rnd(999):1;A={...A,before:both(A.age,A.man),age:A.age+got,man:A.man+got,got,kind,bowls:A.bowls+1};busy=false;bless();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=false;view='res';$('make').hidden=true;$('res').hidden=false;result();$('res').focus({preventScroll:true});if(innerWidth<900)scrollTo(0,0)},T*4)}
+ const T=calm()?20:520,say=[$t('후루룩…'),$t('쫄깃쫄깃…'),$t('꿀꺽!')];$('who').textContent='';if(view==='res')draw(1);
+ [.8,.45,0].forEach((f,i)=>setTimeout(()=>{draw(f);$('soup').textContent=say[i];$('who').textContent=$t('떡국 먹는 중')},T*(i+.6)));
+ setTimeout(()=>{const got=kind?1+rnd(999):1;A={...A,before:[A.age,A.man],age:A.age+got,man:A.man+got,got,kind,bowls:A.bowls+1};busy=false;bless();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=false;view='res';$('make').hidden=true;$('res').hidden=false;result();$('res').focus({preventScroll:true});if(innerWidth<900)scrollTo(0,0)},T*4)}
 const bless=()=>{let n;do n=HELLO[rnd(HELLO.length)];while(n===hi);hi=n};
 $('bnext').onclick=()=>{bless();$('btext').textContent=hi};
 $('e0').onclick=()=>eat(0);$('e1').onclick=()=>eat(1);$('more').onclick=()=>eat(A.kind);$('swap').onclick=()=>eat(1-A.kind);
 $('newp').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();go('cook')};
-const title=n=>TITLE.filter(t=>n>=t[0]).pop()[1],yearOf=n=>{const y=Yr()-n+1;return y>0?`${y}년`:`기원전 ${1-y}년`};
+const title=n=>TITLE.filter(q=>n>=q[0]).pop()[1],yearOf=n=>{const y=Yr()-n+1;return y>0?$t('{y}년',{y}):$t('기원전 {y}년',{y:1-y})};
 function result(){
- const a=A,d=now(),today=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,from=(a.secret&&a.bowls<2?'비밀 나이 ':'')+a.before;
- draw(0);$('who').textContent=`${N(a.bowls)}그릇째 뚝딱`;$('res').className=a.kind?'mystic':'';
- $('rn').textContent=`${N(a.got)}살 먹었어요!`;
- $('rage').innerHTML=a.kind?`과감한 한 그릇이었어요. ${from}에서 한 그릇 만에 ${N(a.got)}살을 먹어서 <b>이제 ${both(a.age,a.man)}입니다.</b>`:`${a.bowls>1?'':a.secret?'':`오늘(${today}) 기준으로 `}${from}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 ${both(a.age,a.man)}입니다.</b>`;
- $('rt').textContent=a.age>=100||a.kind?`${N(a.age)}살이면 ${yearOf(a.age)}에 태어난 셈이에요. 당신은 이제 ‘${title(a.age)}’!`:a.secret?'진짜 나이는 비밀로 해 둘게요.':a.bowls>1?`오늘만 ${N(a.bowls)}그릇째예요. 배부르지 않아요?`:`${a.dday===0?'오늘이 생일이네요. 축하해요!':`다음 생일까지 ${N(a.dday)}일 남았어요.`}`;
+ const a=A,d=now(),today=$t('{y}년 {m}월 {d}일',{y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}),was=both(...a.before),from=a.secret&&a.bowls<2?$t('비밀 나이 {a}',{a:was}):was,is=both(a.age,a.man);
+ draw(0);$('who').textContent=$t('{c}그릇째 뚝딱',{c:N(a.bowls)});$('res').className=a.kind?'mystic':'';
+ $('rn').textContent=$t('{n}살 먹었어요!',{n:N(a.got)});
+ $('rage').innerHTML=a.kind?$t('과감한 한 그릇이었어요. {f}에서 한 그릇 만에 {n}살을 먹어서 <b>이제 {a}입니다.</b>',{f:from,n:N(a.got),a:is}):$t(a.bowls>1||a.secret?$t('{f}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 {a}입니다.</b>'):$t('오늘({d}) 기준으로 {f}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 {a}입니다.</b>'),{d:today,f:from,a:is});
+ $('rt').textContent=a.age>=100||a.kind?$t('{a}살이면 {y}에 태어난 셈이에요. 당신은 이제 ‘{t}’!',{a:N(a.age),y:yearOf(a.age),t:title(a.age)}):a.secret?$t('진짜 나이는 비밀로 해 둘게요.'):a.bowls>1?$t('오늘만 {c}그릇째예요. 배부르지 않아요?',{c:N(a.bowls)}):`${a.dday===0?$t('오늘이 생일이네요. 축하해요!'):$t('다음 생일까지 {c}일 남았어요.',{c:N(a.dday)})}`;
  $('btext').textContent=hi;
- $('more').textContent='한 그릇 더';$('more').className=a.kind?'my':'go';$('swap').textContent=a.kind?'이번엔 평범하게 먹기':'이번엔 과감하게 먹기'}
+ $('more').textContent=$t('한 그릇 더');$('more').className=a.kind?'my':'go';$('swap').textContent=a.kind?$t('이번엔 평범하게 먹기'):$t('이번엔 과감하게 먹기')}
 
 // ───────── 이미지 저장/복사 ─────────
 const inClaude=!!window.claude?.use;let dl=null;if(inClaude)claude.use('downloads').then(d=>dl=d).catch(()=>{});
 const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
 async function card(){
- const W=1080,H=1400,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft='"Yeon Sung",sans-serif',fb='"Gowun Dodum",sans-serif',age=$('showage').checked,all=document.body.textContent.slice(0,6000)+hi+soupName()+$('res').textContent;
+ const W=1080,H=1400,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft=F('ft'),fb=F('fb'),age=$('showage').checked,all=hi+soupName()+$('res').textContent+$t('새해 복 많이 받으세요!')+$t('이제 {a}입니다')+$t('떡국 {c}그릇 뚝딱');
  await Promise.all([ft,fb].map(f=>document.fonts.load(`40px ${f}`,all).catch(()=>{})));
  const T=(s,X,Y,z,f,col,al='left',max=940)=>{x.fillStyle=col;x.textAlign=al;do x.font=`${z}px ${f}`;while(x.measureText(s).width>max&&--z>14);x.fillText(s,X,Y)};
  x.fillStyle='#b5d3c4';x.fillRect(0,0,W,H);
- x.drawImage(await load(art(S.p,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" ').replace('xMidYMid','xMidYMid')),0,0,1080,790);
- x.fillStyle='#c93f28';x.fillRect(0,790,W,150);T(soupName(),W/2,836,32,ft,'#ffe3a6','center');T('새해 복 많이 받으세요!',W/2,908,64,ft,'#fff','center',1000);
+ x.drawImage(await load(art(S.p,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" ').replace(/var\(--ft\)/g,'serif')),0,0,1080,790);
+ x.fillStyle='#c93f28';x.fillRect(0,790,W,150);T(soupName(),W/2,836,32,ft,'#ffe3a6','center');T($t('새해 복 많이 받으세요!'),W/2,908,64,ft,'#fff','center',1000);
  x.fillStyle='#fffaf0';x.beginPath();x.roundRect(48,972,W-96,380,34);x.fill();
- T(`${N(A.got)}살 먹었어요!`,92,1074,88,ft,A.kind?'#27476b':'#c93f28','left',900);
- T(age?`이제 ${both(A.age,A.man)}입니다`:`떡국 ${N(A.bowls)}그릇 뚝딱`,92,1136,40,ft,'#22322c');if(age&&(A.kind||A.age>=100))T(title(A.age),W-92,1136,30,fb,'#22322c','right',430);
+ T($t('{n}살 먹었어요!',{n:N(A.got)}),92,1074,88,ft,A.kind?'#27476b':'#c93f28','left',900);
+ T(age?$t('이제 {a}입니다',{a:both(A.age,A.man)}):$t('떡국 {c}그릇 뚝딱',{c:N(A.bowls)}),92,1136,40,ft,'#22322c','left',age&&(A.kind||A.age>=100)?460:900);if(age&&(A.kind||A.age>=100))T(title(A.age),W-92,1136,30,fb,'#22322c','right',430);
  x.fillStyle='#ffe6ad';x.beginPath();x.roundRect(80,1168,W-160,152,22);x.fill();
  // 덕담은 띄어쓰기에서 줄을 바꿔 최대 두 줄로
- x.font=`46px ${ft}`;const L=[''];hi.split(' ').forEach(w=>{const t=(L[L.length-1]+' '+w).trim();if(x.measureText(t).width>820&&L[L.length-1])L.push(w);else L[L.length-1]=t});L.forEach((t,i)=>T(t,W/2,1260+(i-(L.length-1)/2)*56,46,ft,'#22322c','center',860));
+ x.font=`46px ${ft}`;const L=[''],cj=lang==='ja'||lang==='zh';(cj?hi.match(/[^、。，！？]+[、。，！？]*/g):hi.split(' ')).forEach(w=>{const q=(L[L.length-1]+(cj?'':' ')+w).trim();if(x.measureText(q).width>820&&L[L.length-1])L.push(w);else L[L.length-1]=q});L.forEach((q,i)=>T(q,W/2,1260+(i-(L.length-1)/2)*56,46,ft,'#22322c','center',860));
  return new Promise(ok=>c.toBlob(ok,'image/png'))}
 // 휴대폰은 브라우저마다 내려받기가 막혀 있어서 길을 나눔: 아이폰은 공유 창의 '이미지 저장', 앱 안 브라우저는 길게 누르기
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.maxTouchPoints>1&&/Mac/.test(UA)),MOB=IOS||/Android/i.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBA[NV]|Line\/|; wv\)/i.test(UA);
 const showImg=m=>{const e=$('simg'),o=e.src;if(MOB){const f=new FileReader();f.onload=()=>e.src=f.result;f.readAsDataURL(m)}else e.src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o)};
 async function saveShot(m,name,tell){
- if(dl){try{await dl.save({filename:name,data:m});tell('이미지를 저장했어요.')}catch{tell(MOB?'저장하지 못했다면 그림을 길게 눌러 저장하세요.':'저장하지 않았어요.')}return}
+ if(dl){try{await dl.save({filename:name,data:m});tell($t('이미지를 저장했어요.'))}catch{tell(MOB?$t('저장하지 못했다면 그림을 길게 눌러 저장하세요.'):$t('저장하지 않았어요.'))}return}
  if(IOS){const f=new File([m],name,{type:'image/png'});let can=false;try{can=!!navigator.canShare?.({files:[f]})}catch{}
   if(can)try{await navigator.share({files:[f]});tell('');return}catch(e){if(e.name==='AbortError'){tell('');return}}
-  tell('그림을 길게 눌러 저장하세요.');return}
- if(INAPP){tell('이 앱 안에서는 버튼으로 저장이 안 돼요. 그림을 길게 눌러 저장하거나 크롬에서 열어 주세요.');return}
+  tell($t('그림을 길게 눌러 저장하세요.'));return}
+ if(INAPP){tell($t('이 앱 안에서는 버튼으로 저장이 안 돼요. 그림을 길게 눌러 저장하거나 크롬에서 열어 주세요.'));return}
  const a=document.createElement('a'),u=URL.createObjectURL(m);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
- tell(MOB?'이미지를 저장했어요. 안 보이면 그림을 길게 눌러 저장하세요.':'이미지를 저장했어요.')}
+ tell(MOB?$t('이미지를 저장했어요. 안 보이면 그림을 길게 눌러 저장하세요.'):$t('이미지를 저장했어요.'))}
 const says=t=>$('smsg').textContent=t,fn=()=>`${soupName()}.png`,file=()=>new File([shot],fn(),{type:'image/png'});
 async function remake(){const m=await card();shot=m;showImg(m)}
-$('shoot').onclick=async()=>{$('shoot').disabled=true;try{$('showage').checked=!!A.kind||A.secret;await remake();let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[file()]})}catch{}$('sshare').hidden=!can;$('slink').hidden=inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;says(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':MOB?'그림을 길게 눌러도 저장할 수 있어요.':'');$('shot').showModal()}catch(e){console.error(e);$('rt').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요.'}$('shoot').disabled=false};
-$('showage').onchange=()=>remake().catch(()=>says('이미지를 다시 만들지 못했어요.'));$('sclose').onclick=()=>$('shot').close();
+$('shoot').onclick=async()=>{$('shoot').disabled=true;try{$('showage').checked=!!A.kind||A.secret;await remake();let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[file()]})}catch{}$('sshare').hidden=!can;$('slink').hidden=inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;says(inClaude&&!dl?$t('그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.'):MOB?$t('그림을 길게 눌러도 저장할 수 있어요.'):'');$('shot').showModal()}catch(e){console.error(e);$('rt').textContent=$t('이미지를 만들지 못했어요. 다시 눌러 주세요.')}$('shoot').disabled=false};
+$('showage').onchange=()=>remake().catch(()=>says($t('이미지를 다시 만들지 못했어요.')));$('sclose').onclick=()=>$('shot').close();
 $('sdown').onclick=()=>saveShot(shot,fn(),says);
 const link=()=>location.href.split('#')[0]+'#tteok-'+PARTS.map(p=>S.p[p.k]??'x').join('-');
-$('sshare').onclick=async()=>{try{await navigator.share({files:[file()],title:'랜덤 떡국 끓이기',text:`${hi} ${link()}`});says('공유했어요.')}catch(e){if(e.name!=='AbortError')says('공유하지 못했어요. 이미지를 저장해서 보내 주세요.')}};
-$('scopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);says('이미지를 복사했어요. 메신저에 붙여 넣으세요.')}catch{says('복사하지 못했어요. 이미지 저장을 써 주세요.')}};
-$('slink').onclick=async()=>{try{await navigator.clipboard.writeText(link());says('떡국 링크를 복사했어요. 나이는 들어가지 않아요.')}catch{says('링크를 복사하지 못했어요.')}};
+$('sshare').onclick=async()=>{try{await navigator.share({files:[file()],title:$t('랜덤 떡국 끓이기'),text:`${hi} ${link()}`});says($t('공유했어요.'))}catch(e){if(e.name!=='AbortError')says($t('공유하지 못했어요. 이미지를 저장해서 보내 주세요.'))}};
+$('scopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);says($t('이미지를 복사했어요. 메신저에 붙여 넣으세요.'))}catch{says($t('복사하지 못했어요. 이미지 저장을 써 주세요.'))}};
+$('slink').onclick=async()=>{try{await navigator.clipboard.writeText(link());says($t('떡국 링크를 복사했어요. 나이는 들어가지 않아요.'))}catch{says($t('링크를 복사하지 못했어요.'))}};
 
 addEventListener('resize',()=>{const v=$('scene').firstChild;if(v)v.setAttribute('viewBox',side()?'0 0 800 800':'0 262 800 470')});
 function start(d){
  try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.p&&typeof o.p==='object')S={...S,...o}}catch{}
  S.lock=S.lock&&typeof S.lock==='object'?S.lock:{};if(!(S.cur>=0&&S.cur<8))S.cur=0;PARTS.forEach(q=>{if(S.p[q.k]!==undefined&&!q.o[S.p[q.k]])delete S.p[q.k]});
  const m=/^#tteok-([0-9x-]+)$/.exec(location.hash);if(m){const p={};m[1].split('-').forEach((v,i)=>{const q=PARTS[i];if(q&&/^\d+$/.test(v)&&+v<q.o.length)p[q.k]=+v});push();S.p=p}
- $('pic').innerHTML=art({bowl:0,broth:1,tteok:0,main:1,egg:1,top:0,side:0,bg:2});
+ relang();
  if(d?.A){A=d.A;if(d.view==='res'&&A.bowls){go('cook');view='res';$('make').hidden=true;$('res').hidden=false;result()}else go('cook')}else go('intro')}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,A,view}));if(h?.ready)h.ready(start);else start(h?.data)
 }
