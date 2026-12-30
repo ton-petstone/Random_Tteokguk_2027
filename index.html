@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>랜덤 떡국 끓이기</title>
+<meta name="description" content="복주머니를 열어 나만의 떡국을 끓이고, 평범하게 혹은 과감하게 나이를 먹어요."><meta property="og:type" content="website"><meta property="og:title" content="랜덤 떡국 끓이기"><meta property="og:description" content="복주머니를 열어 나만의 떡국을 끓이고, 평범하게 혹은 과감하게 나이를 먹어요."><meta property="og:url" content="https://ton-petstone.github.io/Random_Tteokguk_2027/"><meta property="og:image" content="https://ton-petstone.github.io/Random_Tteokguk_2027/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light;--bg:#b5d3c4;--ink:#22322c;--card:#fffaf0;--line:#5f8575;--red:#c93f28;--gold:#f2bd45;--navy:#27476b;--ft:"Yeon Sung","Gowun Dodum",sans-serif;--fb:"Gowun Dodum","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip;word-break:keep-all}
+h1,h2,button,.t{font-family:var(--ft);font-weight:400}h1,h2,p{margin:0}[hidden]{display:none!important}
+button,select{font-size:17px;color:var(--ink);min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:6px 14px}
+select{font-family:var(--fb)}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:#ffe6ad;color:var(--ink);font:17px var(--ft);text-decoration:none}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-size:20px;padding:8px 22px}
+button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:20px;padding:8px 22px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}svg{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#intro{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#pic{background:var(--navy);position:relative;min-height:300px}#pic svg{position:absolute;inset:0;width:100%;height:100%}
+#ask{padding:clamp(24px,5vw,72px) clamp(18px,4vw,60px);display:grid;gap:22px;align-content:center}
+#ask h1{font-size:clamp(44px,6vw,76px);line-height:1.02}
+#ask form{display:grid;gap:14px}#birth{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;border:0;padding:0;margin:0}
+#birth legend{font-family:var(--ft);font-size:23px;margin-bottom:8px}#birth label{font-size:15px}#birth select{width:100%;padding:6px 8px}
+#aerr{color:#a62a16;min-height:26px}.small{font-size:15px}
+@media(max-width:800px){#intro{grid-template-columns:minmax(0,1fr);grid-template-rows:44svh auto}#ask{align-content:start}}
+</style>
+<section id="intro">
+<div id="pic"></div>
+<div id="ask"><div><h1>랜덤 떡국 끓이기</h1><p>복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.</p></div>
+<form id="af"><fieldset id="birth"><legend>언제 태어났어요?</legend><label>년<select id="by"></select></label><label>월<select id="bm"></select></label><label>일<select id="bd"></select></label></fieldset>
+<div class="row"><button class="go" id="ago">떡국 끓이러 가기</button><button type="button" id="secret">비밀로 할래</button></div>
+<p id="aerr" aria-live="polite"></p><p class="small">생년월일은 나이를 계산할 때만 쓰고, 저장하거나 어디로 보내지 않아요. 비밀로 하면 나이가 랜덤으로 정해져요.</p></form><div class="row"><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
+</section>
+<style>
+#cook{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{position:sticky;top:0;z-index:5;height:clamp(290px,46svh,470px);display:flex;flex-direction:column;border-bottom:4px solid var(--ink);background:var(--navy)}
+#scene{flex:1;min-height:0;position:relative}#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#sign{background:var(--red);color:#fff;text-align:center;padding:8px 14px 9px}#sign small{display:block;font-size:14px;color:#ffe3a6}#sign span{font:clamp(20px,2.6vw,30px)/1.2 var(--ft)}
+#ctl{padding:16px;display:grid;gap:16px;align-content:start}
+@media(min-width:900px){#cook{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#stage{height:100vh;border:0;border-right:4px solid var(--ink)}#ctl{padding:24px 28px}}
+.steam{animation:st 4s ease-in-out infinite}@keyframes st{50%{transform:translateY(-14px);opacity:.35}}
+.drop{animation:dr .45s}@keyframes dr{0%{transform:translateY(-26px)}60%{transform:translateY(5px)}}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.slot{position:relative}
+.slot>button:first-child{width:100%;height:66px;text-align:left;padding:6px 4px 6px 10px;line-height:1.25}.slot small{display:block;font:14px var(--fb)}.slot b{font-weight:400;font-size:17px;white-space:nowrap}
+.slot .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.lock{position:absolute;right:0;top:0;width:36px;min-height:34px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}.lock svg{width:15px;height:15px;opacity:.4}.lock[aria-pressed=true] svg{opacity:1;color:var(--red)}
+#box,#res{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:12px}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#msg{font-size:22px;line-height:1.3;text-align:center;min-height:58px;display:grid;place-items:center}
+#lids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:236px;align-content:center}
+#lids button{padding:4px 2px 6px;border:0;background:none;border-radius:16px;display:grid;justify-items:center;font-size:16px;line-height:1.15}
+#lids button>span{position:relative;width:100%;max-width:112px;display:block}#lids svg{width:100%}.lid{position:absolute;inset:0;transition:transform .55s,opacity .55s}
+#lids button:hover:enabled .lid{transform:translateY(-6px) rotate(-3deg)}#lids .open .lid{transform:translateY(-46px) scale(.5) rotate(-14deg);opacity:0}#lids button:disabled{opacity:.6}#lids .open:disabled,#lids .pick:disabled{opacity:1}
+#lids .pick{border:2px solid var(--line);background:#eef5ee}#lids .pick[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+@media(max-width:899px){#cook{--sh:clamp(240px,38svh,350px)}#stage{height:var(--sh)}#sign{padding:4px 12px 5px}#ctl{padding:12px 14px}#box{padding:10px}#box #msg{position:sticky;top:var(--sh);z-index:4;background:var(--card);margin:0 -10px;padding:6px 10px;min-height:46px;font-size:20px;border-bottom:2px solid var(--line)}#lids{min-height:0}}
+@media(min-width:560px) and (max-width:899px){#cook{--sh:clamp(300px,48svh,460px)}}
+#eat{background:#ffe6ad;border-radius:22px;padding:16px;display:grid;gap:10px}#eat h2{font-size:26px;line-height:1.1}
+</style>
+<main id="cook" hidden>
+<section id="stage" aria-label="지금 끓이는 떡국"><div id="scene"></div><div id="sign"><small id="who"></small><span id="soup"></span></div></section>
+<section id="ctl">
+<div id="make" style="display:grid;gap:16px"><div id="slots"></div>
+<div id="box"><div id="tabs"><button id="t0">복주머니 열기</button><button id="t1">직접 고르기</button></div><p id="msg" class="t" aria-live="polite"></p><div id="lids"></div></div>
+<div class="row"><button id="all" class="go">한 번에 다 넣기</button><button id="undo">되돌리기</button><button id="reset">냄비 비우기</button></div>
+<div id="eat"><h2>나이를 어떻게 먹을까요?</h2><p id="ehint"></p><div class="row"><button id="e0" class="go">평범하게 먹기</button><button id="e1" class="my">과감하게 먹기</button></div></div>
+<div class="row"><button id="again">나이 다시 정하기</button><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
+<style>
+#res{padding:clamp(16px,3vw,28px);gap:16px}#rn{font-size:clamp(46px,7vw,76px);line-height:1.02;color:var(--red)}#res.mystic #rn{color:var(--navy)}
+#rage{font-size:20px;line-height:1.5}#rage b{font-family:var(--ft);font-weight:400;font-size:26px;background:linear-gradient(transparent 58%,#ffd76e 58%)}
+#rt{background:#ffe6ad;border-radius:14px;padding:12px 16px}#luck{list-style:none;margin:0;padding:0;display:grid;gap:10px}#luck b{font:21px var(--ft);margin-right:8px}#luck i{font-style:normal;color:var(--red)}#luck s{text-decoration:none;opacity:.22}#luck p{line-height:1.4}
+</style>
+<div id="res" hidden tabindex="-1"><h2 id="rn"></h2><p id="rage"></p><p id="rt"></p><ul id="luck"></ul>
+<div class="row"><button id="more" class="go"></button><button id="swap"></button></div>
+<div class="row"><button id="shoot">이미지 저장/복사</button><button id="newp">새 떡국 끓이기</button><button id="again2">나이 다시 정하기</button><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div>
+<p class="small">나이와 운세는 재미로 보는 거예요. 만 나이는 생일에 올라가요.</p></div>
+</section></main>
+<style>
+#shot{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:18px;width:min(460px,calc(100vw - 24px));max-height:94vh}#shot::backdrop{background:#14211ccc}#shot h2{font-size:28px;margin-bottom:10px}#shot img{display:block;margin:0 auto 12px;max-width:100%;max-height:50vh;border-radius:8px}#shot label{display:flex;gap:8px;align-items:center;min-height:44px}#shot input{width:22px;height:22px;accent-color:var(--red)}#smsg{min-height:27px;margin-top:8px}
+</style>
+<dialog id="shot"><h2>이미지 저장/복사</h2><img id="simg" alt="떡국 결과 이미지"><label><input type="checkbox" id="showage">이미지에 내 나이도 넣기</label><div class="row"><button id="sdown" class="go">이미지 저장</button><button id="sshare">공유하기</button><button id="scopy">이미지 복사</button><button id="slink">링크 복사</button><button id="sclose">닫기</button></div><p id="smsg" aria-live="polite"></p></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+// ───────── 재료와 운세 (o와 v는 같은 순서) ─────────
+const PARTS=[
+ {k:'bowl',n:'그릇',o:['백자','청자','놋그릇','뚝배기','옹기','양은냄비','꽃그릇','황금그릇']},
+ {k:'broth',n:'국물',o:['맑은 양지','뽀얀 사골','멸치','얼큰','들깨','매생이','카레','은하수'],l:'건강운',v:[[4,'속이 편안하고 탈 없이 지나가요.'],[5,'뼛속까지 든든해져요. 감기도 비켜 가요.'],[4,'매일 조금씩 움직이면 몸이 가뿐해져요.'],[3,'열이 올라오면 한숨 돌리고 가세요.'],[5,'고소하게 잘 먹고 푹 자는 한 해예요.'],[4,'천천히 식혀 먹듯, 서두르지 않으면 좋아요.'],[3,'새로운 운동이 뜻밖에 잘 맞아요.'],[5,'신기할 만큼 기운이 솟아나요.']]},
+ {k:'tteok',n:'떡',o:['동그란 떡','어슷떡','조랭이떡','하트떡','별떡','엽전떡','무지개떡','통가래떡'],l:'재물운',v:[[4,'동글동글 굴러 들어오는 돈이 있어요.'],[3,'비스듬히 돌아가도 통장은 채워져요.'],[4,'아낀 만큼 두 배로 불어나요.'],[4,'마음을 쓴 만큼 돌아와요.'],[5,'반짝이는 기회가 한 번은 꼭 와요.'],[5,'지갑이 두둑해져요. 잊은 돈도 나와요.'],[4,'여기저기서 조금씩 들어와요.'],[5,'길고 굵게 들어오는 돈이에요.']]},
+ {k:'main',n:'건더기',o:['소고기','만두','굴','닭고기','두부','새우','전복','통조림 햄'],l:'일운',v:[[5,'힘 있게 밀고 나가면 성과가 나와요.'],[5,'겉은 평범해도 속이 꽉 찬 결과를 내요.'],[4,'기다리던 소식이 알맞은 때에 도착해요.'],[4,'아침 일찍 시작한 일이 술술 풀려요.'],[3,'모난 데 없이 무난하게 흘러가요.'],[4,'허리 한 번 굽히면 문이 열려요.'],[5,'귀한 대접을 받을 일이 생겨요.'],[3,'급할 때 꺼낸 카드가 의외로 통해요.']]},
+ {k:'egg',n:'달걀',o:['지단채','마름모 지단','반숙란','풀어 넣기','양 모양 지단','메추리알','달걀프라이'],l:'인연운',v:[[4,'얇고 길게, 오래 갈 인연이 이어져요.'],[4,'반듯한 사람이 곁에 와요.'],[5,'속까지 말랑하게 통하는 사람을 만나요.'],[3,'흩어진 사이도 천천히 다시 섞여요.'],[5,'순하고 포근한 사람들이 모여들어요.'],[4,'작지만 든든한 친구가 생겨요.'],[4,'먼저 웃어 주면 분위기가 환해져요.']]},
+ {k:'top',n:'고명',o:['김가루','대파','실고추','깨','표고버섯','치즈','쑥갓','금가루'],l:'총운',v:[[4,'마지막 한 끗이 살아나는 한 해예요.'],[4,'시원시원하게 풀려요.'],[3,'매콤한 날도 있지만 지루할 틈이 없어요.'],[5,'깨가 쏟아지는 일이 많아요.'],[4,'그늘에서도 쑥쑥 자라요.'],[4,'서로 잘 녹아들어 편안해져요.'],[4,'향긋한 소식이 찾아와요.'],[5,'손대는 일마다 반짝여요.']]},
+ {k:'side',n:'곁들임',o:['배추김치','동치미','깍두기','모둠전','식혜','귤','잡채','약과']},
+ {k:'bg',n:'먹는 곳',o:['방','대청마루','눈 온 마당','구름 위','바닷가','우주','부엌','바닷속']}];
+const HELLO=['새해 복 많이 받으세요!','떡국 한 그릇 든든히 드시고 새해 복 많이 받으세요!','2027년에는 좋은 일만 끓어오르길!','나이도 복도 맛있게 드세요!','건강하고 배부른 한 해 보내세요!','새해엔 웃을 일이 모락모락!'];
+const TITLE=[[0,'아직은 떡국이 더 필요한 사람'],[100,'동네 느티나무와 말 놓는 사이'],[200,'떡 하나 얻어먹던 호랑이의 선배'],[300,'이무기의 고민 상담사'],[400,'산신령 모임의 막내'],[500,'꼬리 다섯 달린 여우의 동창'],[600,'은행나무 할아버지의 오랜 친구'],[700,'도깨비 마을 반장'],[800,'바닷속 거북이의 술래잡기 친구'],[900,'꼬리 아홉까지 하나 남은 여우'],[1000,'천 년 묵은 떡국 신선'],[2000,'달토끼에게 떡방아를 가르친 스승'],[4000,'우주에서 떡국을 가장 많이 먹은 존재']];
+
+// ───────── 그림 ─────────
+const E=(x,y,a,b,f,m='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`,P=(d,f,m='')=>`<path d="${d}" fill="${f}" ${m}/>`,L=(d,c,w,m='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`,G=(x,y,s,c,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${c}</g>`,R=(x,y,w,h,f,r=0,m='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+const CX=400,CY=400;let uid=0;
+// 두께가 있는 조각: 옆면을 먼저, 윗면을 위에
+const slab=(d,top,side,h=6)=>`<path d="${d}" fill="#0002" transform="translate(3 ${h+4})"/>`+[h,h*.5].map(y=>`<path d="${d}" fill="${side}" transform="translate(0 ${y})"/>`).join('')+P(d,top);
+const oval=(a,b)=>`M${-a} 0A${a} ${b} 0 1 1 ${a} 0A${a} ${b} 0 1 1 ${-a} 0Z`;
+const star=(r,q,sy=.62)=>'M'+[...Array(10)].map((_,i)=>{const a=i*.6283-1.57,m=i%2?q:r;return(Math.cos(a)*m).toFixed(1)+' '+(Math.sin(a)*m*sy).toFixed(1)}).join('L')+'Z';
+const HEART='M0 14C-34 -2 -26 -20 -12 -18C-4 -17 0 -11 0 -8C0 -11 4 -17 12 -18C26 -20 34 -2 0 14Z';
+const spots=(n,r=1,o=0)=>[...Array(n)].map((_,i)=>{const d=Math.sqrt((i+.6)/n)*r,a=i*2.4+o;return[CX+Math.cos(a)*d*172,CY+Math.sin(a)*d*74,a]}).sort((a,b)=>a[1]-b[1]);
+const BOWL=[
+ {o:'#fbfaf5',s:'#d5dbdc',r:'#ffffff',i:'#e7ebea',d:()=>L('M206 470Q300 540 400 540T594 470','#5f86b8',4)+[270,340,400,460,530].map((x,i)=>G(x,520+[0,18,24,18,0][i]-20,1,L('M0 0q-9 -14 -20 -10q4 12 20 10q9 -14 20 -10q-4 12 -20 10M0 0v-16','#5f86b8',3.5))).join('')},
+ {o:'#9cc4ae',s:'#78a58e',r:'#b9d8c6',i:'#cfe4d8',d:()=>[[290,505],[400,528],[510,505]].map(([x,y])=>E(x,y,26,22,'none','stroke="#e8f3ea" stroke-width="4"')+L(`M${x-14} ${y+6}q8 -16 16 -6q6 -12 14 -4M${x-6} ${y-6}l-6 -7`,'#e8f3ea',3.5)).join('')},
+ {o:'#d9a441',s:'#ad7a24',r:'#f0c766',i:'#f3d99a',d:()=>L('M196 452Q300 520 400 520T604 452M214 484Q310 546 400 546T586 484','#f6dc96',5)},
+ {o:'#4a3a35',s:'#30241f',r:'#5d4a43',i:'#6b564d',d:()=>R(150,392,40,26,'#4a3a35',10)+R(610,392,40,26,'#4a3a35',10)+L('M204 470Q300 540 400 540T596 470','#6d574e',6)},
+ {o:'#8a5134',s:'#643620',r:'#a5674a',i:'#b98263',d:()=>L('M200 462Q300 532 400 532T600 462M222 492q30 -14 44 14q24 -10 40 16q28 -8 44 14q24 -10 48 2q24 -14 44 -4q22 -22 46 -14q18 -24 44 -14','#b98263',5)},
+ {o:'#e6b63c',s:'#b98720',r:'#f8dc7e',i:'#fbeaae',pot:1,d:()=>R(108,388,62,20,'#8f6a1c',10)+R(630,388,62,20,'#8f6a1c',10)+[[280,470],[350,500],[450,500],[520,470],[400,540]].map(([x,y])=>E(x,y,10,7,'#c99626')).join('')},
+ {o:'#fff4e6',s:'#e8cfb8',r:'#fffdf8',i:'#fbe9dc',d:()=>[[262,490,'#d9573f'],[330,522,'#e8a93a'],[400,534,'#d9573f'],[470,522,'#4f8f78'],[538,490,'#d9573f']].map(([x,y,c])=>[0,1,2,3,4].map(i=>E(+(x+Math.cos(i*1.2566)*11).toFixed(1),+(y+Math.sin(i*1.2566)*11).toFixed(1),8.5,8.5,c)).join('')+E(x,y,6,6,'#fff4e6')).join('')},
+ {o:'#f5c02f',s:'#c78a12',r:'#ffe27a',i:'#ffeeb0',d:()=>L('M206 468Q300 540 400 540T594 468','#fff2b8',5)+G(400,508,1.25,P(star(24,10,1),'#d2452e'))+G(300,492,.8,P(star(24,10,1),'#fff2b8'))+G(500,492,.8,P(star(24,10,1),'#fff2b8'))}];
+const BR=[['#ecd9a4','#f7ebc6'],['#f4ede0','#fffaf0'],['#e0c07a','#efd79c'],['#d9583a','#ee8258'],['#cdb48e','#e2cfae'],['#5d8a5a','#7fab72'],['#e0a02c','#f2c258'],['#3b2f78','#6a53b4']];
+const TT=(t,i)=>[()=>slab(oval(29,16),'#fffdf7','#e2d8c4')+E(-8,-5,10,3.5,'#fff'),()=>slab(oval(36,14),'#fffdf7','#e2d8c4'),()=>slab('M-26 -2C-26 -16 -4 -14 0 -6C4 -14 26 -16 26 -2C26 14 4 12 0 5C-4 12 -26 14 -26 -2Z','#fffdf7','#e2d8c4'),()=>slab(HEART,'#ffd3d3','#e09c9f'),()=>slab(star(30,16),'#fff0b4','#dcb95a'),()=>slab(oval(29,17),'#f2bd45','#b98220')+E(0,0,23,12,'none','stroke="#b98220" stroke-width="2.5"')+P('M-8 0L0 -6L8 0L0 6Z','#8f6416'),()=>slab(oval(29,16),['#ffb3b0','#ffe08a','#bfe3a4','#a9d8ef','#d5bdf2'][i%5],['#d8807e','#d9b04a','#8dba6c','#75abc8','#a68acb'][i%5])][t]();
+function tteok(t){
+ if(t===7)return[[-78,-26,-9],[16,-6,-9],[-20,26,-9]].map(([x,y,r])=>G(CX+x,CY+y,1,R(-104,2,208,34,'#0002',17)+R(-104,-14,208,38,'#e2d8c4',19)+R(-104,-18,208,34,'#fffdf7',17)+E(94,-1,9,16,'#f1e9d8')+L('M-84 -9H40','#fff',5),r)).join('');
+ return spots(t===2?26:22).map(([x,y,a],i)=>G(x.toFixed(1),y.toFixed(1),1,TT(t,i),t===1?-24+(i%3)*22:t===2?(i%4)*25-30:0)).join('')}
+const M4=[[318,372],[486,378],[352,434],[462,438],[404,350]];
+const MAIN=[
+ ()=>[[330,385],[470,388],[402,440]].map(([x,y],j)=>[...Array(9)].map((_,i)=>G(x+(i%3-1)*19+j*2,y-(i/3|0)*9+4,1,L('M-19 5Q-4 -9 19 -2',['#7a4630','#935a3e','#653624'][i%3],10),(i*47)%70-35)).join('')).join(''),
+ ()=>[[312,384,-10],[488,386,10],[400,436,0]].map(([x,y,r])=>G(x,y,1.15,E(4,16,48,16,'#0002')+P('M-48 10C-46 -30 46 -30 48 10C40 24 -40 24 -48 10Z','#fbf0d8')+P('M-48 10C-40 24 40 24 48 10C44 16 -44 16 -48 10Z','#ddc89e')+L('M-40 2q8 -10 14 -2q6 -12 14 -4q6 -12 14 -2q8 -10 14 0q8 -8 14 2q6 -4 10 4','#d9c190',4)+E(-14,-9,16,5,'#fffaf0'),r)).join(''),
+ ()=>[...M4,[404,404]].map(([x,y],i)=>G(x,y,1,E(3,12,32,11,'#0002')+P('M-32 4C-34 -16 -8 -22 8 -16C30 -14 38 2 26 10C10 20 -26 18 -32 4Z','#cfc6b4')+P('M-24 2C-22 -12 0 -14 12 -9C24 -6 24 4 14 6C0 10 -20 12 -24 2Z','#efe8da')+L('M-30 8q8 8 16 2q8 8 16 1q8 6 18 -2','#6f6a62',4),i*37-40)).join(''),
+ ()=>[[326,384],[474,386],[400,438]].map(([x,y],j)=>[...Array(8)].map((_,i)=>G(x+(i%4-1.5)*16,y-(i/4|0)*11,1,L('M-20 4Q0 -8 20 1','#e6c9a0',11)+L('M-18 2Q0 -9 17 -1','#fbebd0',5),(i*53)%60-30)).join('')).join(''),
+ ()=>M4.map(([x,y])=>G(x,y,1,P('M-26 10L0 24L30 10L30 16L2 32L-26 16Z','#0002')+P('M-26 -6L0 6V24L-26 11Z','#e8dfca')+P('M28 -6L0 6V24L28 11Z','#d6cab0')+P('M-26 -6L2 -18L28 -6L0 6Z','#fffdf4'))).join(''),
+ ()=>M4.map(([x,y],i)=>G(x,y,1.1,L('M-22 12C-30 -14 6 -28 22 -6','#0002',17,'transform="translate(3 6)"')+L('M-22 12C-30 -14 6 -28 22 -6','#f08a5a',17)+L('M-23 6C-22 -10 4 -20 18 -6','#ffc3a0',5)+L('M-27 2l11 -3M-20 -9l8 7M-5 -16l3 9M10 -15l-3 9','#d9623a',3)+P('M20 -8L38 -14L34 -2L40 8L22 2Z','#e0633c'),i*40-60)).join(''),
+ ()=>[[318,386,-14],[482,386,14],[400,436,0]].map(([x,y,r])=>G(x,y,1.1,E(3,12,46,19,'#0002')+E(0,4,46,20,'#5c6a62')+E(0,0,43,17,'#a9c9c4')+E(0,-1,35,12.5,'#e9d6a8')+L('M-24 -4l6 7M-12 -7l6 10M2 -8l5 11M15 -7l5 9','#b99a5c',3.5),r)).join(''),
+ ()=>M4.map(([x,y],i)=>G(x,y,1,P('M-30 8L6 22L34 6V14L6 32L-30 17Z','#0002')+P('M-30 -4L6 8V20L-30 8Z','#d9767a')+P('M34 -8L6 8V20L34 5Z','#c25f66')+P('M-30 -4L-2 -18L34 -8L6 8Z','#f5a3a0')+E(-4,-6,4,2,'#fbc4be')+E(12,-7,4,2,'#fbc4be'),i*9-18)).join('')];
+const strips=(cs,n,w)=>[...Array(n)].map((_,i)=>G(CX+(i%5-2)*17,CY-14+(i/5|0)*10-((i*7)%5),1,R(-34,2,68,w,'#0002',2)+R(-34,-2,68,w,cs[i%cs.length],2),(i*41)%76-38)).join('');
+const yolk=(x,y)=>G(x,y,1,slab(oval(34,21),'#fffdf4','#e4dcc8',7)+E(0,0,19,11.5,'#f59a2a')+E(-1,-1,13,7.5,'#ffb945')+E(-6,-4,5,2,'#ffe0a0'));
+const EGG=[()=>strips(['#ffd253','#fffbea','#ffc93c'],15,8),()=>[[-60,-6],[-22,-22],[20,-8],[60,-20],[-34,22],[6,24],[46,16]].map(([x,y],i)=>G(CX+x,CY+y,1,slab('M-24 0L0 -13L24 0L0 13Z',i%2?'#fffbea':'#ffd253',i%2?'#ddd3bb':'#d9a024',4))).join(''),()=>yolk(362,396)+yolk(440,404),
+ ()=>L('M250 390C290 350 330 420 372 384S440 420 470 380S540 410 552 384M286 428C330 402 372 446 412 424S480 446 516 418M320 352C360 336 396 366 440 346','#ffcf4a',13,'opacity=".92"')+L('M262 386C296 360 330 414 370 380S438 414 468 378M300 426C336 408 374 440 410 420','#fff0b0',5),
+ ()=>G(CX,CY-4,1.25,slab('M-44 6A15 11 0 0 1 -38 -14A17 12 0 0 1 -12 -24A18 12 0 0 1 18 -24A16 12 0 0 1 42 -12A14 11 0 0 1 42 10A16 11 0 0 1 16 20A18 11 0 0 1 -14 20A16 11 0 0 1 -44 6Z','#ffd253','#d9a024',5)+R(-22,18,8,17,'#6b4a3c',3)+R(12,18,8,17,'#6b4a3c',3)+E(-46,-4,17,14,'#fff1d8')+E(-62,-9,8,4,'#f3d3b0')+E(-30,-13,8,4,'#f3d3b0')+E(-51,-6,2.4,3,'#3a2a26')+E(-40,-6,2.4,3,'#3a2a26')+L('M-49 1q3 3 7 0','#8a4a40',2)+L('M-8 -8q6 -7 12 0M10 4q6 -7 12 0M-10 8q6 -7 12 0','#e0a52a',3)),
+ ()=>[[360,392],[404,378],[446,396],[388,424],[432,430]].map(([x,y])=>G(x,y,1,E(3,12,21,10,'#0002')+E(0,0,21,16,'#efe6d2')+E(-2,-3,18,12,'#fffdf4')+E(-7,-7,6,3,'#fff'))).join(''),
+ ()=>G(CX,CY,1.3,slab('M-62 2C-66 -18 -40 -26 -22 -23C-4 -32 24 -30 34 -21C58 -22 68 -4 58 8C52 24 22 24 8 21C-8 30 -34 26 -40 18C-54 18 -61 12 -62 2Z','#fffdf4','#e6d9bc',4)+E(0,-2,23,14,'#f0a02c')+E(0,-5,21,12,'#ffbf3f')+E(-7,-9,7,3,'#ffe6a8'))];
+const scat=(n,r,f)=>spots(n,r,1.1).map(([x,y,a],i)=>f(+x.toFixed(1),+(y-12).toFixed(1),i)).join('');
+const TOP=[()=>scat(30,.55,(x,y,i)=>G(x,y,1,R(-13,-2.5,26,5.5,i%3?'#22362e':'#35513f',1.5),(i*67)%180)),()=>scat(20,.85,(x,y,i)=>G(x,y,1,E(0,2,10,6.5,'#0002')+E(0,0,10,6.5,i%3?'#5fa04a':'#d8ecb0')+E(0,0,5,3,i%3?'#cfe8a8':'#f4fbe0'))),()=>scat(15,.6,(x,y,i)=>G(x,y,1,L('M-20 3Q-6 -9 4 1T22 -3','#c8301e',3.2),(i*71)%180)),()=>scat(52,.9,(x,y,i)=>G(x,y,1,E(0,0,4.5,2.6,i%4?'#f0d79a':'#3a2e28'),(i*53)%180)),
+ ()=>[[338,378],[462,380],[400,420]].map(([x,y])=>G(x,y-8,1,slab(oval(35,21),'#7a4f34','#4f3020',8)+[0,60,120].map(r=>`<g transform="scale(1 .6) rotate(${r})">${P('M-25 0L0 -5L25 0L0 5Z','#f3e2c4')}</g>`).join(''))).join(''),
+ ()=>P('M318 388L402 352L488 384C492 402 478 406 470 424C462 440 448 420 434 428C420 446 408 430 398 426C380 436 376 414 360 416C346 420 334 402 318 388Z','#e09a24','transform="translate(0 6)"')+P('M318 388L402 352L488 384C492 402 478 406 470 424C462 440 448 420 434 428C420 446 408 430 398 426C380 436 376 414 360 416C346 420 334 402 318 388Z','#ffc53f')+P('M344 386L402 362L440 376L380 400Z','#ffdc80'),
+ ()=>G(CX,CY-14,1.2,[-50,-20,14,46].map((r,i)=>`<g transform="rotate(${r})">${L('M0 26Q-3 0 0 -36','#4f8a3c',5)}${[[-1,-30],[1,-30],[-1,-14],[1,-14],[-1,2],[1,2]].map(([s,y])=>P(`M0 ${y+8}q${s*8} -14 ${s*21} -13q-1 5 -6 6q3 3 -2 6q-7 3 ${s*-13} 1Z`,i%2?'#6fae50':'#5b9a42')).join('')}</g>`).join('')),
+ ()=>scat(26,.85,(x,y,i)=>G(x,y,1,i%4?P('M-7 0L0 -5L8 -1L2 5Z',i%2?'#ffd94a':'#f2b21e'):P('M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12Z','#fff3b0'),(i*61)%90-45))];
+const dish=(c,s)=>E(0,24,76,25,'#0003')+P('M-74 0C-70 28 -34 36 0 36S70 28 74 0Z',s)+E(0,0,74,29,c)+E(0,2,62,22,s);
+const SIDE=[()=>dish('#fffaf0','#dfe3da')+[-34,-12,12,34].map((x,i)=>G(x,-2+Math.abs(i-1.5)*2,1,P('M-16 10C-20 -14 -8 -24 4 -22C18 -20 18 0 14 12Z',i%2?'#d9452c':'#e5603c')+P('M-10 10C-12 -4 -4 -14 2 -14C8 -12 8 2 6 11Z','#fbe3b8')+L('M-12 -6q6 4 10 -2','#9c2716',3))).join(''),
+ ()=>dish('#7aa3b8','#5b8499')+E(0,2,62,22,'#e4efe6')+[[-30,2],[-4,-6],[22,4],[-10,12],[38,-3]].map(([x,y])=>R(x-13,y-5,28,9,'#fff',3)).join('')+E(8,6,8,4,'#d9452c')+E(-24,-8,8,3.5,'#7fb35c'),
+ ()=>dish('#fffaf0','#dfe3da')+[[-34,2],[-10,-6],[14,0],[36,4],[-20,-18],[6,-22],[26,-14]].map(([x,y])=>P(`M${x-14} ${y}L${x} ${y+7}V${y+19}L${x-14} ${y+11}Z`,'#c93a22')+P(`M${x+14} ${y}L${x} ${y+7}V${y+19}L${x+14} ${y+11}Z`,'#a82c18')+P(`M${x-14} ${y}L${x} ${y-7}L${x+14} ${y}L${x} ${y+7}Z`,'#ea6a48')).join(''),
+ ()=>dish('#e8d3a8','#c9ad78')+[[-36,0,'#f2c04a'],[-8,-8,'#e8a83a'],[22,-3,'#f2c04a'],[-20,10,'#e8a83a'],[10,10,'#f6cd66'],[40,8,'#e8a83a']].map(([x,y,c],i)=>E(x,y+4,22,11,'#b97f22')+E(x,y,22,11,c)+(i%2?E(x,y,9,4,'#6f9f4c')+E(x+5,y-1,3,2,'#d2452e'):E(x,y,12,5,'#fff0c8'))).join(''),
+ ()=>E(0,34,56,18,'#0003')+P('M-54 -8C-50 32 -26 40 0 40S50 32 54 -8Z','#f1efe6')+E(0,-8,54,21,'#fff')+E(0,-6,46,16,'#e6c88c')+[[-20,-8],[-6,-2],[12,-9],[22,-3],[2,-12],[-28,-3]].map(([x,y])=>G(x,y,1,E(0,0,5,2.5,'#fffaf0'),x*3)).join('')+E(8,-4,5,3,'#a5693a')+E(-12,-12,5,3,'#a5693a'),
+ ()=>dish('#4f8f78','#3b7360')+[[-30,-4],[28,-4],[0,8],[0,-26]].map(([x,y])=>E(x,y+2,27,21,'#d9741e')+E(x-2,y-1,25,19,'#f5942f')+E(x-9,y-8,8,5,'#ffc07a')+L(`M${x} ${y-15}l5 -5`,'#4f7d34',4)).join(''),
+ ()=>dish('#fffaf0','#dfe3da')+L('M-44 4q14 -18 26 -2t26 -4t26 4t14 0M-38 -8q12 -16 26 -4t28 -4t26 6M-30 12q16 -12 30 0t32 -4M-24 -18q14 -8 24 0t24 -2','#a8794a',7)+L('M-34 -2l18 -8M0 -14l16 6M10 8l18 -8','#d9572e',5)+L('M-18 6l16 -6M24 -12l12 8','#4f8f3c',5)+L('M-6 -4l10 8','#3a2c26',6),
+ ()=>dish('#27476b','#1b3350')+[[-30,2],[28,2],[0,-10]].map(([x,y])=>[0,1,2,3,4,5,6,7].map(i=>E(+(x+Math.cos(i*.785)*19).toFixed(1),+(y+4+Math.sin(i*.785)*10).toFixed(1),9,6,'#8f4f1c')).join('')+[0,1,2,3,4,5,6,7].map(i=>E(+(x+Math.cos(i*.785)*18).toFixed(1),+(y+Math.sin(i*.785)*9).toFixed(1),9,6,'#c47a30')).join('')+E(x,y,14,7,'#e0a04c')+E(x,y,5,2.5,'#fff0cc')).join('')];
+const cloud=(x,y,s,c='#fff')=>G(x,y,s,P('M-86 20A28 28 0 0 1 -72 -26A44 44 0 0 1 6 -42A36 36 0 0 1 64 -22A22 22 0 0 1 74 20Z',c));
+const dots=(n,f)=>[...Array(n)].map((_,i)=>f((i*197+53)%800,(i*131+37)%400,i)).join('');
+const jar=(x,y,s)=>G(x,y,s,P('M-30 -86C-64 -60 -56 0 -28 6H28C56 0 64 -60 30 -86Z','#7a4a34')+P('M8 -86H30C64 -60 56 0 28 6H12C40 -10 38 -66 8 -86Z','#5c3424')+E(0,-88,36,11,'#93604a')+E(0,-96,30,10,'#fff'));
+const lattice=(x,y,w,h)=>R(x-10,y-10,w+20,h+20,'#7a5236',4)+R(x,y,w,h,'#fdf3dc')+L([1,2,3].map(i=>`M${x+w*i/4} ${y}V${y+h}`).join('')+[1,2,3,4].map(i=>`M${x} ${y+h*i/5}H${x+w}`).join(''),'#a97c56',4);
+const BG=[
+ ()=>R(0,0,800,800,'#f0d9b0')+lattice(70,40,190,250)+lattice(540,40,190,250)+R(0,400,800,400,'#d9a860')+L('M0 400H800','#b98444',6)+L('M0 470H800M0 560H800M0 680H800','#c9954e',3),
+ ()=>R(0,0,800,800,'#a9d3e6')+cloud(200,150,.9)+cloud(610,110,.7)+P('M0 330Q130 200 260 300T520 270T800 320V420H0Z','#7fae8c')+P('M0 370Q200 300 400 360T800 350V430H0Z','#5f9474')+P('M0 0H800V34Q400 84 0 34Z','#3f4a54')+[...Array(14)].map((_,i)=>E(30+i*57,56-Math.abs(i-6.5)*2.5,15,15,'#59656f')).join('')+R(60,40,34,380,'#8a5a3a')+R(706,40,34,380,'#8a5a3a')+R(0,405,800,395,'#c08a56')+L([460,530,620,730].map(y=>`M0 ${y}H800`).join(''),'#9a6638',4),
+ ()=>R(0,0,800,800,'#6f93b8')+P('M0 300Q180 220 380 290T800 270V420H0Z','#a9c3da')+G(610,350,1,P('M-150 0V-90H150V0Z','#f3e4c8')+P('M-186 -84Q0 -132 186 -84Q160 -150 110 -162H-110Q-160 -150 -186 -84Z','#fff')+R(-50,-70,60,70,'#a97c56')+R(50,-64,60,40,'#ffd97a'))+R(0,340,800,460,'#eef4f8')+jar(110,376,1)+jar(186,390,.8)+jar(48,398,.75)+dots(46,(x,y,i)=>E(x,y,3+i%3,3+i%3,'#fff')),
+ ()=>R(0,0,800,800,'#8cc3e8')+E(620,120,58,58,'#ffe08a')+cloud(160,130,1,'#e4f3fb')+cloud(440,90,.7,'#e4f3fb')+cloud(120,330,1.5)+cloud(420,310,1.4)+cloud(700,330,1.5)+R(0,340,800,460,'#fff')+[[90,430],[300,410],[560,420],[740,440],[200,760],[620,770]].map(([x,y])=>L(`M${x-60} ${y}a30 24 0 0 1 56 -6a34 26 0 0 1 62 8`,'#cfe4f2',7)).join(''),
+ ()=>R(0,0,800,800,'#a8dcec')+E(620,120,54,54,'#ffd766')+cloud(190,120,.9)+R(0,240,800,190,'#3d96bd')+L([280,320,360].map((y,j)=>`M${-20+j*20} ${y}`+'q30 -14 60 0'.repeat(14)).join(''),'#9fd6e8',5)+P('M560 236h90l-18 22h-56ZM604 230v-60l38 54Z','#fffaf0')+R(0,400,800,400,'#f3d9a2')+P('M0 410Q200 380 400 408T800 398V440H0Z','#fff6e0')+dots(20,(x,y)=>E(x,430+y*.9,4,3,'#d9b878')),
+ ()=>R(0,0,800,800,'#1d1840')+dots(60,(x,y,i)=>E(x,y,i%7?2.200:5,i%7?2.200:5,i%3?'#fff':'#ffe08a'))+E(640,120,62,62,'#e8935a')+L('M548 150Q660 170 742 78','#ffe3b0',12)+E(150,130,38,38,'#6fc0c4')+E(138,118,9,7,'#4f9ca4')+P('M0 420Q400 300 800 420V800H0Z','#c9c1dc')+[[110,460,44],[690,470,38],[300,395,22],[560,400,26]].map(([x,y,r])=>E(x,y,r,r*.3,'#a69cc2')).join(''),
+ ()=>R(0,0,800,800,'#dcbc7c')+[...Array(5)].map((_,j)=>[...Array(68)].map((_,i)=>{const x=i*12+(j%2)*6,y=j*88-14,q=(i*7+j*5)%9;return L(`M${x} ${y}q${q-4} 46 ${q%4-2} ${92+q}`,['#c79f58','#e8cf94','#b98f4a','#f0dca8'][(i*3+j)%4],4)}).join('')+L(`M0 ${j*88+4}H800`,'#a67c3c',5)+L([...Array(17)].map((_,i)=>`M${i*50+(j%2)*25} ${j*88-4}l10 16`).join(''),'#8a6430',4)).join('')+R(0,0,800,26,'#7a4a2c')+R(384,0,30,410,'#7a4a2c')+G(170,350,1,P('M-150 60V-40Q0 -70 150 -40V60Z','#8f8276')+P('M-56 60V20Q0 -30 56 20V60Z','#2e211c')+P('M-30 60Q-34 28 -8 14Q-6 32 6 20Q14 6 10 -4Q42 26 30 60Z','#f0852e')+P('M-14 60Q-14 42 2 34Q18 46 14 60Z','#ffd25a')+P('M-110 -46C-104 -96 104 -96 110 -46Z','#2d2f33')+E(0,-46,116,17,'#45484e')+E(0,-88,14,8,'#2d2f33'))+R(520,150,220,14,'#7a4a2c',4)+jar(570,146,.6)+jar(650,146,.7)+R(0,410,800,390,'#a56b41')+L('M0 410H800','#7f4c2a',6),
+ ()=>R(0,0,800,800,'#2c7d9c')+R(0,0,800,150,'#46a0ba')+L([[90,90],[60,190],[720,120],[690,230],[400,60]].map(([x,y])=>`M${x} ${y}`).join(''),'#fff',1)+[[90,90,12],[110,130,7],[720,110,13],[700,150,8],[420,60,9],[300,120,6]].map(([x,y,r])=>E(x,y,r,r,'none','stroke="#cdeef4" stroke-width="4"')).join('')+P('M250 0L330 0L250 340L90 340ZM470 0L540 0L640 340L500 340Z','#7cc4d4','opacity=".28"')+P('M0 352Q60 250 150 300Q220 330 250 352ZM560 352Q640 270 720 296Q780 310 800 352Z','#1f5f7c')+[[40,'#3f9a78'],[210,'#57ad84'],[590,'#3f9a78'],[770,'#57ad84']].map(([x,c],k)=>L(`M${x} 372q-22 -34 0 -66t0 -66M${x+22} 372q20 -26 2 -52t4 -46`,c,13)).join('')+[[190,190,'#ffb03a',1],[620,220,'#ff8fa0',-1],[430,120,'#ffe08a',1]].map(([x,y,c,s])=>`<g transform="translate(${x} ${y}) scale(${s} 1)">${P('M-40 0Q0 -34 34 0L58 -18V18L34 0Q0 34 -40 0Z',c)}${E(-20,-5,5,5,'#22322c')}</g>`).join('')+R(0,340,800,460,'#e8cf9a')+[[70,372,'#e8637a'],[730,376,'#f2a03a'],[660,364,'#e8637a'],[140,366,'#6fae6a']].map(([x,y,c])=>L(`M${x} ${y}V${y-70}M${x} ${y-20}q-26 -6 -26 -34M${x} ${y-30}q26 -6 26 -38`,c,15)).join('')];
+function table(){return E(400,682,316,108,'#0003')+P('M84 640V664C84 730 716 730 716 664V640Z','#7d4a2a')+E(400,642,316,112,'#a96a3e')+E(400,638,296,100,'#bd7d4c')+L('M150 626Q400 700 650 626M190 690Q400 726 610 690M220 588Q400 560 580 588','#a96a3e',3)}
+const spoon=G(610,628,1,`<g transform="rotate(-8)">${E(0,46,26,18,'#0002')}${R(-5,-70,11,104,'#e5e2d8',5)}${E(0,42,25,17,'#f3f1ea')}${E(0,43,18,11,'#cfccc0')}${R(32,-74,7,130,'#8a4a30',3)}${R(45,-74,7,130,'#8a4a30',3)}${R(32,-74,7,22,'#f2bd45',3)}${R(45,-74,7,22,'#f2bd45',3)}</g>`);
+// 떡국 한 그릇. full: 0 비움 ~ 1 가득
+function bowl(s,full=1,only,newk){
+ const b=BOWL[s.bowl??0],id='s'+(++uid),br=s.broth,a=(k,x)=>k===newk?`<g class="drop">${x}</g>`:x,sy=CY+(1-full)*46,sc=.62+.38*full;
+ const inn=full>0?`<g transform="translate(0 ${sy-CY})"><g transform="translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})">`+(br!==undefined||!only?E(CX,CY,206,91,(BR[br]||['#dfeef0','#eff8f8'])[0])+E(CX,CY-3,196,83,(BR[br]||['#dfeef0','#eff8f8'])[1])+(br===3?[[290,370],[500,440],[540,376],[330,448],[430,340]].map(([x,y])=>E(x,y,13,5,'#c2361c')).join(''):br===5?L('M240 400q30 -20 50 4t50 -6t54 6t50 -8t50 6t50 -6M280 440q40 -16 60 2t60 -4t70 2M290 356q40 12 70 -4t70 6t60 -4','#3f6b42',6):br===7?[...Array(26)].map((_,i)=>{const[x,y]=spots(26,1.05)[i];return E(+x.toFixed(),+y.toFixed(),i%5?2.400:4.5,i%5?2.400:4.5,i%3?'#fff':'#ffe08a')}).join('')+L('M250 420Q400 330 550 380','#b79cf0',12,'opacity=".5"'):br===4?[...Array(24)].map((_,i)=>{const[x,y]=spots(24,1)[i];return E(+x.toFixed(),+y.toFixed(),3,2,'#8f7350')}).join(''):br<3?[[262,392],[520,436],[546,384],[310,446]].map(([x,y])=>E(x,y,12,5,'none','stroke="#fff" stroke-width="3" opacity=".8"')).join(''):''):'')
+  +(full>.5?(s.tteok!==undefined?a('tteok',tteok(s.tteok)):'')+(s.main!==undefined?a('main',MAIN[s.main]()):'')+(s.egg!==undefined?a('egg',EGG[s.egg]()):'')+(s.top!==undefined?a('top',TOP[s.top]()):''):(s.tteok!==undefined&&s.tteok<7?[[340,390],[440,410],[400,376]].map(([x,y],i)=>G(x,y,1,TT(s.tteok,i))).join(''):''))+'</g></g>'
+  :E(CX,CY+30,168,62,b.s,'opacity=".35"')+`<g text-anchor="middle" font-size="42" fill="${(s.bowl===3||s.bowl===4)?'#f6dc96':'#c93f28'}" font-family="'Yeon Sung',serif"><text x="${CX}" y="${CY+22}">새해 복</text><text x="${CX}" y="${CY+64}">많이 받으세요</text></g>`+L('M246 418q8 10 20 12M540 434q10 -4 14 -12','#fff8',5);
+ const body='M170 400C176 520 280 588 400 588S624 520 630 400Z';
+ return(b.pot?b.d():'')+E(400,596,130,24,'#0003')+R(320,572,160,26,b.s,10)+(s.bowl===3?b.d().split('<path')[0]:'')+`<clipPath id="${id}"><path d="${body}"/></clipPath>`+P(body,b.s)+`<g clip-path="url(#${id})">${P(body,b.o,'transform="translate(-26 -16)"')}${b.d()}</g>`+E(CX,CY,230,112,b.r)+`<clipPath id="${id}i"><ellipse cx="${CX}" cy="${CY+2}" rx="212" ry="98"/></clipPath>`+E(CX,CY+2,212,98,b.i)+`<g clip-path="url(#${id}i)">${full>=1?'':inn}</g>`+(full>=1?inn:'')}
+const steam=`<g class="steam">${L('M320 268q-22 -28 0 -54t0 -56M400 248q-24 -30 0 -60t0 -60M480 268q-22 -28 0 -54t0 -56','#fff',13,'opacity=".62"')}</g>`;
+const art=(s,full=1,newk)=>`<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="떡국 한 상">${BG[s.bg??0]()}${table()}${bowl(s,full,0,newk)}${s.side!==undefined?`<g${newk==='side'?' class="drop"':''}>${G(212,652,1.05,SIDE[s.side]())}</g>`:''}${spoon}${full>.9?steam:''}</svg>`;
+const icon=(k,v)=>k==='bg'?`<svg viewBox="100 0 600 460" aria-hidden="true">${BG[v]()}</svg>`:k==='side'?`<svg viewBox="-90 -54 180 138" aria-hidden="true">${SIDE[v]()}</svg>`:`<svg viewBox="${k==='bowl'||k==='broth'?'100 260 600 460':'190 316 420 322'}" aria-hidden="true">${`<g transform="translate(0 60)">${k==='bowl'?bowl({bowl:v},1,1):bowl({bowl:0,broth:k==='broth'?v:0,[k]:v})}</g>`}</svg>`;
+// 복주머니: [바탕, 그늘, 끈, 무늬]
+const PC=[['#d2452e','#a32f1c','#f2bd45','#ffe3a0'],['#2f5a8c','#1f3f66','#f2bd45','#cfe0f2'],['#f0b43a','#c58a1c','#c93f28','#fff2c4'],['#4f8f78','#376b58','#f2bd45','#d6ecd9'],['#d9709a','#ad4c74','#ffe08a','#ffe0ec']];
+const POUCH=i=>{const[c,d,k,m]=PC[i%5];return`<svg viewBox="0 0 180 138" aria-hidden="true">${E(90,127,52,9,'#0002')}${P('M66 40C54 26 56 14 64 8C72 16 78 10 84 5C88 12 94 12 98 5C104 10 110 15 118 8C126 15 126 27 114 40Z',d)}${P('M70 40C62 28 64 18 68 14C76 20 82 15 85 11C89 17 93 17 97 11C102 16 106 18 112 14C117 20 117 29 110 40Z',c)}${P('M66 42C34 58 24 92 36 114C48 131 132 131 144 114C156 92 146 58 114 42Z',c)}${P('M114 42C146 58 156 92 144 114C136 125 112 128 96 127C130 112 128 70 100 42Z',d)}${L('M50 74Q42 88 45 102','#fff',6,'opacity=".35"')}${E(86,88,24,24,m)}<text x="86" y="100" text-anchor="middle" font-size="34" fill="${d}" font-family="'Yeon Sung',serif">복</text>${L('M62 42Q90 52 118 42',k,8)}${L('M112 44Q132 46 136 62M116 42Q140 40 150 52',k,4.5)}${E(137,66,6,8,k)}${E(153,56,6,7,k)}${E(113,43,7,6,k)}</svg>`};
+
+// ───────── 상태 ─────────
+let S={p:{},lock:{},cur:0,mode:0},A=null,hist=[],busy=false,timer=0,order=[],hi=HELLO[0],shot=null,view='intro';
+// A(나이)는 저장하지 않음: {start,age,secret,man,count,num,next,bowls,kind,got}
+const KEY='random-tteokguk-v1',keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const now=()=>new Date(),Yr=()=>now().getFullYear(),N=n=>n.toLocaleString('ko-KR'),push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
+const done=()=>PARTS.every(p=>S.p[p.k]!==undefined),count=()=>PARTS.filter(p=>S.p[p.k]!==undefined).length,next=()=>{for(let i=1;i<=8;i++){const j=(S.cur+i)%8;if(S.p[PARTS[j].k]===undefined)return j}return-1};
+const obj=w=>{const c=(w.charCodeAt(w.length-1)-44032)%28;return w+(c>0?'을':'를')};
+const pn=(k,v=S.p[k])=>PARTS.find(p=>p.k===k).o[v];
+const TA=['동그란','어슷','조랭이','하트','별','엽전','무지개','통가래'];
+const soupName=()=>{const p=S.p,w=[p.broth!==undefined?pn('broth'):'',p.tteok!==undefined?TA[p.tteok]:'',p.main!==undefined?pn('main'):''].filter(Boolean);return w.length?w.join(' ')+' 떡국':'아직 맹물이에요'};
+const luckOf=k=>{const p=PARTS.find(q=>q.k===k);return[p.l,...p.v[S.p[k]]]};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(innerWidth<900)$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?(A.secret?`비밀 손님 · ${N(A.age)}살`:A.bowls?`지금 ${N(A.age)}살`:`지금 만 ${A.age}살`):''}
+function slots(){
+ $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${p.n} 고정" title="고정하면 한 번에 넣어도 안 바뀌어요" ${v===undefined||busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
+ [0,1].forEach(i=>{$('t'+i).setAttribute('aria-pressed',S.mode===i);$('t'+i).disabled=busy});
+ for(const b of['all','reset','again'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('e0').disabled=$('e1').disabled=busy||!done();
+ $('ehint').textContent=done()?'떡국이 다 끓었어요. 식기 전에 드세요!':`재료를 ${8-count()}개 더 넣으면 먹을 수 있어요.`}
+function lids(){clearTimeout(timer);const p=PARTS[S.cur];$('msg').textContent=`${S.cur+1}/${PARTS.length} `+(S.mode?`${obj(p.n)} 직접 골라요`:`복주머니를 골라 ${obj(p.n)} 정해요`);order=mix(p.o.map((_,i)=>i));
+ $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):order.map((_,i)=>`<button data-pick="${i}" aria-label="${i+1}번 복주머니"><span><span class="in"></span><span class="lid">${POUCH(i)}</span></span><em style="font-style:normal;min-height:19px"></em></button>`).join('');
+ $('lids').querySelectorAll('.in').forEach(x=>x.innerHTML='<svg viewBox="0 0 180 138"></svg>')}
+const told=(p,v)=>p.l?`${p.o[v]}! ${p.l} ${'★'.repeat(p.v[v][0])}`:`${p.o[v]}!`;
+$('lids').onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.disabled)return;const p=PARTS[S.cur];clearTimeout(timer);
+ if(b.dataset.man){const v=+b.dataset.man;push();S.p[p.k]=v;keep();draw(1,p.k);slots();lids();$('msg').textContent=told(p,v);$('lids').querySelector(`[data-man="${v}"]`).focus();return}
+ const v=order[+b.dataset.pick];busy=true;slots();b.querySelector('.in').innerHTML=icon(p.k,v);b.querySelector('em').textContent=p.o[v];b.classList.add('open');$('lids').querySelectorAll('button').forEach(x=>x.disabled=true);
+ setTimeout(()=>{push();S.p[p.k]=v;busy=false;keep();draw(1,p.k);slots();$('msg').textContent=told(p,v);const j=next();timer=setTimeout(()=>{if(j>=0){S.cur=j;keep();slots();lids()}else{lids();$('msg').textContent='떡국 완성! 아래에서 나이를 먹어요'}},j<0?1900:1500)},calm()?30:620)};
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}S.cur=+b.dataset.i;keep();slots();lids();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-$('stage').offsetHeight-6,behavior:calm()?'auto':'smooth'})};
+[0,1].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();lids()});
+$('all').onclick=()=>{clearTimeout(timer);const f=PARTS.filter(p=>!S.lock[p.k]);if(!f.length){$('msg').textContent='모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요';return}push();busy=true;let t=0;
+ const go=()=>{if(t<f.length){S.p[f[t].k]=rnd(f[t].o.length);draw(1,f[t].k);slots();t++;setTimeout(go,calm()?0:190)}else{busy=false;keep();slots();lids();$('msg').textContent='떡국 완성! 아래에서 나이를 먹어요'}};go()};
+$('undo').onclick=()=>{if(!hist.length)return;S.p=JSON.parse(hist.pop());keep();draw();slots();lids()};
+$('reset').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();draw();slots();lids()};
+
+// ───────── 나이 ─────────
+const opt=(a,b,s)=>{let o='';for(let i=a;s>0?i<=b:i>=b;i+=s)o+=`<option>${i}</option>`;return o};
+$('by').innerHTML='<option value="">선택</option>'+opt(Yr(),Yr()-120,-1);$('bm').innerHTML='<option value="">선택</option>'+opt(1,12,1);$('bd').innerHTML='<option value="">선택</option>'+opt(1,31,1);
+$('af').onsubmit=e=>{e.preventDefault();const y=+$('by').value,m=+$('bm').value,d=+$('bd').value;
+ if(!y||!m||!d){$('aerr').textContent='년, 월, 일을 모두 골라 주세요. 알려 주기 싫으면 비밀로 하셔도 돼요.';return}
+ const b=new Date(y,m-1,d),t=now(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(b.getMonth()!==m-1){$('aerr').textContent=`${y}년 ${m}월에는 ${d}일이 없어요.`;return}if(b>T){$('aerr').textContent='아직 태어나지 않은 날이에요.';return}
+ let man=T.getFullYear()-y;let nb=new Date(T.getFullYear(),m-1,d);if(nb>T)man--;else if(+nb!==+T)nb=new Date(T.getFullYear()+1,m-1,d);
+ begin({age:man,start:man,secret:false,se:T.getFullYear()-y+1,dday:Math.round((nb-T)/864e5)})};
+$('secret').onclick=()=>{const a=1+rnd(99);begin({age:a,start:a,secret:true})};
+function begin(a){A={...a,bowls:0};$('aerr').textContent='';go('cook')}
+function go(v){view=v;$('intro').hidden=v!=='intro';$('cook').hidden=v==='intro';$('make').hidden=v==='res';$('res').hidden=v!=='res';if(v==='cook'){draw();slots();lids()}scrollTo(0,0)}
+$('again').onclick=$('again2').onclick=()=>{if(!busy){clearTimeout(timer);A=null;$('by').value=$('bm').value=$('bd').value='';go('intro')}};
+function eat(kind){if(busy||!A||!done())return;clearTimeout(timer);busy=true;slots();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=true;
+ const T=calm()?20:520,say=['후루룩…','쫄깃쫄깃…','꿀꺽!'];$('who').textContent='';if(view==='res')draw(1);
+ [.8,.45,0].forEach((f,i)=>setTimeout(()=>{draw(f);$('soup').textContent=say[i];$('who').textContent='떡국 먹는 중'},T*(i+.6)));
+ setTimeout(()=>{const got=kind?1+rnd(999):1;A={...A,before:A.age,age:A.age+got,got,kind,bowls:A.bowls+1};busy=false;hi=HELLO[rnd(HELLO.length)];for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=false;view='res';$('make').hidden=true;$('res').hidden=false;result();$('res').focus({preventScroll:true});if(innerWidth<900)scrollTo(0,0)},T*4)}
+$('e0').onclick=()=>eat(0);$('e1').onclick=()=>eat(1);$('more').onclick=()=>eat(A.kind);$('swap').onclick=()=>eat(1-A.kind);
+$('newp').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();go('cook')};
+const title=n=>TITLE.filter(t=>n>=t[0]).pop()[1],yearOf=n=>{const y=Yr()-n;return y>0?`${y}년`:`기원전 ${1-y}년`};
+function result(){
+ const a=A,d=now(),today=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,from=a.bowls>1?`${N(a.before)}살`:a.secret?`비밀 나이 ${a.before}살`:`만 ${a.before}살`;
+ draw(0);$('who').textContent=`${N(a.bowls)}그릇째 뚝딱`;$('res').className=a.kind?'mystic':'';
+ $('rn').textContent=`${N(a.got)}살 먹었어요!`;
+ $('rage').innerHTML=a.kind?`과감한 한 그릇이었어요. ${from}에서 한 그릇 만에 ${N(a.got)}살을 먹어서 <b>이제 ${N(a.age)}살입니다.</b>`:`${a.bowls>1?'':a.secret?'':`오늘(${today}) 기준으로 `}${from}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 ${N(a.age)}살입니다.</b>`;
+ $('rt').textContent=a.age>=100||a.kind?`${N(a.age)}살이면 ${yearOf(a.age)}에 태어난 셈이에요. 당신은 이제 ‘${title(a.age)}’!`:a.secret?'진짜 나이는 비밀로 해 둘게요.':a.bowls>1?`오늘만 ${N(a.bowls)}그릇째예요. 배부르지 않아요?`:`${a.dday===0?'오늘이 생일이네요. 축하해요!':`다음 생일까지 ${N(a.dday)}일 남았어요.`} 예전처럼 세는나이로는 올해 ${a.se}살이에요.`;
+ $('luck').innerHTML=['top','broth','tteok','main','egg'].map(k=>{const[n,s,t]=luckOf(k);return`<li><b>${n}</b><i role="img" aria-label="별 5개 중 ${s}개">${'★'.repeat(s)}<s>${'★'.repeat(5-s)}</s></i><p>${t}</p></li>`}).join('');
+ $('more').textContent='한 그릇 더';$('more').className=a.kind?'my':'go';$('swap').textContent=a.kind?'이번엔 평범하게 먹기':'이번엔 과감하게 먹기'}
+
+// ───────── 이미지 저장/복사 ─────────
+const inClaude=!!window.claude?.use;let dl=null;if(inClaude)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
+async function card(){
+ const W=1080,H=1560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft='"Yeon Sung",sans-serif',fb='"Gowun Dodum",sans-serif',age=$('showage').checked,all=document.body.textContent.slice(0,6000)+hi+soupName()+$('res').textContent;
+ await Promise.all([ft,fb].map(f=>document.fonts.load(`40px ${f}`,all).catch(()=>{})));
+ const T=(s,X,Y,z,f,col,al='left',max=940)=>{x.fillStyle=col;x.textAlign=al;do x.font=`${z}px ${f}`;while(x.measureText(s).width>max&&--z>14);x.fillText(s,X,Y)};
+ x.fillStyle='#b5d3c4';x.fillRect(0,0,W,H);
+ x.drawImage(await load(art(S.p,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" ').replace('xMidYMid','xMidYMid')),0,0,1080,790);
+ x.fillStyle='#c93f28';x.fillRect(0,790,W,150);T(soupName(),W/2,836,32,ft,'#ffe3a6','center');T(hi,W/2,908,60,ft,'#fff','center',1000);
+ x.fillStyle='#fffaf0';x.beginPath();x.roundRect(48,972,W-96,540,34);x.fill();
+ T(`${N(A.got)}살 먹었어요!`,92,1074,88,ft,A.kind?'#27476b':'#c93f28','left',900);
+ T(age?`이제 ${N(A.age)}살입니다`:`떡국 ${N(A.bowls)}그릇 뚝딱`,92,1136,40,ft,'#22322c');if(age&&(A.kind||A.age>=100))T(title(A.age),W-92,1136,30,fb,'#22322c','right',520);
+ ['top','broth','tteok','main','egg'].forEach((k,i)=>{const[n,s,t]=luckOf(k),Y=1214+i*60;T(n,92,Y,36,ft,'#22322c');T('★'.repeat(s),208,Y,29,fb,'#c93f28');T(t,378,Y,29,fb,'#22322c','left',610)});
+ return new Promise(ok=>c.toBlob(ok,'image/png'))}
+const says=t=>$('smsg').textContent=t,fn=()=>`${soupName()}.png`,file=()=>new File([shot],fn(),{type:'image/png'});
+async function remake(){const m=await card();shot=m;const o=$('simg').src;$('simg').src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o)}
+$('shoot').onclick=async()=>{$('shoot').disabled=true;try{$('showage').checked=!!A.kind||A.secret;await remake();let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[file()]})}catch{}$('sshare').hidden=!can;$('slink').hidden=inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;says(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':'');$('shot').showModal()}catch(e){console.error(e);$('rt').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요.'}$('shoot').disabled=false};
+$('showage').onchange=()=>remake().catch(()=>says('이미지를 다시 만들지 못했어요.'));$('sclose').onclick=()=>$('shot').close();
+$('sdown').onclick=async()=>{try{if(dl)await dl.save({filename:fn(),data:shot});else{const a=document.createElement('a');a.href=$('simg').src;a.download=fn();document.body.append(a);a.click();a.remove()}says('이미지를 저장했어요.')}catch{says('저장하지 않았어요.')}};
+const link=()=>location.href.split('#')[0]+'#tteok-'+PARTS.map(p=>S.p[p.k]??'x').join('-');
+$('sshare').onclick=async()=>{try{await navigator.share({files:[file()],title:'랜덤 떡국 끓이기',text:`${hi} ${link()}`});says('공유했어요.')}catch(e){if(e.name!=='AbortError')says('공유하지 못했어요. 이미지를 저장해서 보내 주세요.')}};
+$('scopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);says('이미지를 복사했어요. 메신저에 붙여 넣으세요.')}catch{says('복사하지 못했어요. 이미지 저장을 써 주세요.')}};
+$('slink').onclick=async()=>{try{await navigator.clipboard.writeText(link());says('떡국 링크를 복사했어요. 나이는 들어가지 않아요.')}catch{says('링크를 복사하지 못했어요.')}};
+
+addEventListener('resize',()=>{const v=$('scene').firstChild;if(v)v.setAttribute('viewBox',innerWidth<900?'0 262 800 470':'0 0 800 800')});
+function start(d){
+ try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.p)S={...S,...o}}catch{}
+ const m=/^#tteok-([0-9x-]+)$/.exec(location.hash);if(m){const p={};m[1].split('-').forEach((v,i)=>{const q=PARTS[i];if(q&&/^\d+$/.test(v)&&+v<q.o.length)p[q.k]=+v});push();S.p=p}
+ $('pic').innerHTML=art({bowl:0,broth:1,tteok:0,main:1,egg:1,top:0,side:0,bg:2});
+ if(d?.A){A=d.A;if(d.view==='res'&&A.bowls){go('cook');view='res';$('make').hidden=true;$('res').hidden=false;result()}else go('cook')}else go('intro')}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,A,view}));if(h?.ready)h.ready(start);else start(h?.data)
+}
+</script></body></html>
