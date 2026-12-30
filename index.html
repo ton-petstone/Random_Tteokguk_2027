@@ -71,12 +71,12 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 <style>
 #res{padding:clamp(16px,3vw,28px);gap:16px}#rn{font-size:clamp(46px,7vw,76px);line-height:1.02;color:var(--red)}#res.mystic #rn{color:var(--navy)}
 #rage{font-size:20px;line-height:1.5}#rage b{font-family:var(--ft);font-weight:400;font-size:26px;background:linear-gradient(transparent 58%,#ffd76e 58%)}
-#rt{background:#ffe6ad;border-radius:14px;padding:12px 16px}#luck{list-style:none;margin:0;padding:0;display:grid;gap:10px}#luck b{font:21px var(--ft);margin-right:8px}#luck i{font-style:normal;color:var(--red)}#luck s{text-decoration:none;opacity:.22}#luck p{line-height:1.4}
+#rt{background:#ffe6ad;border-radius:14px;padding:12px 16px}#bless{background:var(--red);color:#fff;border-radius:18px;padding:18px 20px 20px}#bless small{display:block;font-size:15px;color:#ffe3a6;margin-bottom:4px}#bless p{font:clamp(26px,3.4vw,36px)/1.3 var(--ft)}
 </style>
-<div id="res" hidden tabindex="-1"><h2 id="rn"></h2><p id="rage"></p><p id="rt"></p><ul id="luck"></ul>
-<div class="row"><button id="more" class="go"></button><button id="swap"></button></div>
+<div id="res" hidden tabindex="-1"><h2 id="rn"></h2><p id="rage"></p><p id="rt"></p><div id="bless"><small>새해 덕담</small><p id="btext" aria-live="polite"></p></div>
+<div class="row"><button id="more" class="go"></button><button id="swap"></button><button id="bnext">덕담 하나 더 듣기</button></div>
 <div class="row"><button id="shoot">이미지 저장/복사</button><button id="newp">새 떡국 끓이기</button><button id="again2">나이 다시 정하기</button><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div>
-<p class="small">나이와 운세는 재미로 보는 거예요. 만 나이는 생일에 올라가요.</p></div>
+<p class="small">앞은 한국나이, 괄호 안은 만 나이예요. 떡국을 먹으면 둘 다 같이 늘어나는 건 재미로 보는 거고, 진짜 만 나이는 생일에 올라가요.</p></div>
 </section></main>
 <style>
 #shot{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:18px;width:min(460px,calc(100vw - 24px));max-height:94vh}#shot::backdrop{background:#14211ccc}#shot h2{font-size:28px;margin-bottom:10px}#shot img{display:block;margin:0 auto 12px;max-width:100%;max-height:50vh;border-radius:8px}#shot label{display:flex;gap:8px;align-items:center;min-height:44px}#shot input{width:22px;height:22px;accent-color:var(--red)}#smsg{min-height:27px;margin-top:8px}
@@ -85,17 +85,18 @@ button.my{background:var(--navy);border-color:var(--navy);color:#fff;font-size:2
 <script>
 {
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-// ───────── 재료와 운세 (o와 v는 같은 순서) ─────────
+// ───────── 재료 ─────────
 const PARTS=[
  {k:'bowl',n:'그릇',o:['백자','청자','놋그릇','뚝배기','옹기','양은냄비','꽃그릇','황금그릇']},
- {k:'broth',n:'국물',o:['맑은 양지','뽀얀 사골','멸치','얼큰','들깨','매생이','카레','은하수'],l:'건강운',v:[[4,'속이 편안하고 탈 없이 지나가요.'],[5,'뼛속까지 든든해져요. 감기도 비켜 가요.'],[4,'매일 조금씩 움직이면 몸이 가뿐해져요.'],[3,'열이 올라오면 한숨 돌리고 가세요.'],[5,'고소하게 잘 먹고 푹 자는 한 해예요.'],[4,'천천히 식혀 먹듯, 서두르지 않으면 좋아요.'],[3,'새로운 운동이 뜻밖에 잘 맞아요.'],[5,'신기할 만큼 기운이 솟아나요.']]},
- {k:'tteok',n:'떡',o:['동그란 떡','어슷떡','조랭이떡','하트떡','별떡','엽전떡','무지개떡','통가래떡'],l:'재물운',v:[[4,'동글동글 굴러 들어오는 돈이 있어요.'],[3,'비스듬히 돌아가도 통장은 채워져요.'],[4,'아낀 만큼 두 배로 불어나요.'],[4,'마음을 쓴 만큼 돌아와요.'],[5,'반짝이는 기회가 한 번은 꼭 와요.'],[5,'지갑이 두둑해져요. 잊은 돈도 나와요.'],[4,'여기저기서 조금씩 들어와요.'],[5,'길고 굵게 들어오는 돈이에요.']]},
- {k:'main',n:'건더기',o:['소고기','만두','굴','닭고기','두부','새우','전복','통조림 햄'],l:'일운',v:[[5,'힘 있게 밀고 나가면 성과가 나와요.'],[5,'겉은 평범해도 속이 꽉 찬 결과를 내요.'],[4,'기다리던 소식이 알맞은 때에 도착해요.'],[4,'아침 일찍 시작한 일이 술술 풀려요.'],[3,'모난 데 없이 무난하게 흘러가요.'],[4,'허리 한 번 굽히면 문이 열려요.'],[5,'귀한 대접을 받을 일이 생겨요.'],[3,'급할 때 꺼낸 카드가 의외로 통해요.']]},
- {k:'egg',n:'달걀',o:['지단채','마름모 지단','반숙란','풀어 넣기','양 모양 지단','메추리알','달걀프라이'],l:'인연운',v:[[4,'얇고 길게, 오래 갈 인연이 이어져요.'],[4,'반듯한 사람이 곁에 와요.'],[5,'속까지 말랑하게 통하는 사람을 만나요.'],[3,'흩어진 사이도 천천히 다시 섞여요.'],[5,'순하고 포근한 사람들이 모여들어요.'],[4,'작지만 든든한 친구가 생겨요.'],[4,'먼저 웃어 주면 분위기가 환해져요.']]},
- {k:'top',n:'고명',o:['김가루','대파','실고추','깨','표고버섯','치즈','쑥갓','금가루'],l:'총운',v:[[4,'마지막 한 끗이 살아나는 한 해예요.'],[4,'시원시원하게 풀려요.'],[3,'매콤한 날도 있지만 지루할 틈이 없어요.'],[5,'깨가 쏟아지는 일이 많아요.'],[4,'그늘에서도 쑥쑥 자라요.'],[4,'서로 잘 녹아들어 편안해져요.'],[4,'향긋한 소식이 찾아와요.'],[5,'손대는 일마다 반짝여요.']]},
+ {k:'broth',n:'국물',o:['맑은 양지','뽀얀 사골','멸치','얼큰','들깨','매생이','카레','은하수']},
+ {k:'tteok',n:'떡',o:['동그란 떡','어슷떡','조랭이떡','하트떡','별떡','엽전떡','무지개떡','통가래떡']},
+ {k:'main',n:'건더기',o:['소고기','만두','굴','닭고기','두부','새우','전복','통조림 햄']},
+ {k:'egg',n:'달걀',o:['지단채','마름모 지단','반숙란','풀어 넣기','양 모양 지단','메추리알','달걀프라이']},
+ {k:'top',n:'고명',o:['김가루','대파','실고추','깨','표고버섯','치즈','쑥갓','금가루']},
  {k:'side',n:'곁들임',o:['배추김치','동치미','깍두기','모둠전','식혜','귤','잡채','약과']},
  {k:'bg',n:'먹는 곳',o:['방','대청마루','눈 온 마당','구름 위','바닷가','우주','부엌','바닷속']}];
-const HELLO=['새해 복 많이 받으세요!','떡국 한 그릇 든든히 드시고 새해 복 많이 받으세요!','2027년에는 좋은 일만 끓어오르길!','나이도 복도 맛있게 드세요!','건강하고 배부른 한 해 보내세요!','새해엔 웃을 일이 모락모락!'];
+// 새해 덕담
+const HELLO=['새해에는 웃을 일이 떡국처럼 가득하길 바라요.','아픈 데 없이, 걱정 없이, 건강한 한 해 보내세요.','하는 일마다 술술 풀리는 한 해 되세요.','올해 고생한 만큼 내년에는 더 많이 행복하세요.','바라던 일이 하나씩 이루어지는 한 해가 되길 응원해요.','좋은 사람들과 따뜻한 밥 자주 먹는 한 해 되세요.','서두르지 않아도 괜찮아요. 새해에도 나답게 가요.','떡국처럼 든든하고 따뜻한 새해 보내세요.','작은 행복을 자주 만나는 한 해가 되길 바라요.','새해에는 잠도 푹 자고 마음도 편안하세요.','뜻밖의 좋은 소식이 자주 찾아오길 바라요.','가래떡처럼 길고 튼튼하게, 오래오래 건강하세요.','지갑은 두둑하고 마음은 넉넉한 한 해 되세요.','잘 먹고 잘 쉬는 게 최고예요. 새해에도 꼭 챙겨요.','지금까지도 잘해 왔어요. 새해에는 더 잘될 거예요.','가족 모두 건강하고 웃음이 끊이지 않는 한 해 되세요.'];
 const TITLE=[[0,'아직은 떡국이 더 필요한 사람'],[100,'동네 느티나무와 말 놓는 사이'],[200,'떡 하나 얻어먹던 호랑이의 선배'],[300,'이무기의 고민 상담사'],[400,'산신령 모임의 막내'],[500,'꼬리 다섯 달린 여우의 동창'],[600,'은행나무 할아버지의 오랜 친구'],[700,'도깨비 마을 반장'],[800,'바닷속 거북이의 술래잡기 친구'],[900,'꼬리 아홉까지 하나 남은 여우'],[1000,'천 년 묵은 떡국 신선'],[2000,'달토끼에게 떡방아를 가르친 스승'],[4000,'우주에서 떡국을 가장 많이 먹은 존재']];
 
 // ───────── 그림 ─────────
@@ -185,7 +186,8 @@ const POUCH=i=>{const[c,d,k,m]=PC[i%5];return`<svg viewBox="0 0 180 138" aria-hi
 
 // ───────── 상태 ─────────
 let S={p:{},lock:{},cur:0,mode:0},A=null,hist=[],busy=false,timer=0,order=[],hi=HELLO[0],shot=null,view='intro';
-// A(나이)는 저장하지 않음: {start,age,secret,man,count,num,next,bowls,kind,got}
+// A(나이)는 저장하지 않음. age: 한국나이, man: 만 나이. 떡국을 먹으면 둘 다 같은 만큼 늘어남
+const both=(k,m)=>`${N(k)}살(만 ${N(m)}살)`;
 const KEY='random-tteokguk-v1',keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const now=()=>new Date(),Yr=()=>now().getFullYear(),N=n=>n.toLocaleString('ko-KR'),push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
 const done=()=>PARTS.every(p=>S.p[p.k]!==undefined),count=()=>PARTS.filter(p=>S.p[p.k]!==undefined).length,next=()=>{for(let i=1;i<=8;i++){const j=(S.cur+i)%8;if(S.p[PARTS[j].k]===undefined)return j}return-1};
@@ -193,9 +195,8 @@ const obj=w=>{const c=(w.charCodeAt(w.length-1)-44032)%28;return w+(c>0?'을':'�
 const pn=(k,v=S.p[k])=>PARTS.find(p=>p.k===k).o[v];
 const TA=['동그란','어슷','조랭이','하트','별','엽전','무지개','통가래'];
 const soupName=()=>{const p=S.p,w=[p.broth!==undefined?pn('broth'):'',p.tteok!==undefined?TA[p.tteok]:'',p.main!==undefined?pn('main'):''].filter(Boolean);return w.length?w.join(' ')+' 떡국':'아직 맹물이에요'};
-const luckOf=k=>{const p=PARTS.find(q=>q.k===k);return[p.l,...p.v[S.p[k]]]};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(innerWidth<900)$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?(A.secret?`비밀 손님 · ${N(A.age)}살`:A.bowls?`지금 ${N(A.age)}살`:`지금 만 ${A.age}살`):''}
+function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(innerWidth<900)$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?(A.secret?'비밀 손님 · ':'지금 ')+both(A.age,A.man):''}
 function slots(){
  $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${p.n} 고정" title="고정하면 한 번에 넣어도 안 바뀌어요" ${v===undefined||busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
  [0,1].forEach(i=>{$('t'+i).setAttribute('aria-pressed',S.mode===i);$('t'+i).disabled=busy});
@@ -204,7 +205,7 @@ function slots(){
 function lids(){clearTimeout(timer);const p=PARTS[S.cur];$('msg').textContent=`${S.cur+1}/${PARTS.length} `+(S.mode?`${obj(p.n)} 직접 골라요`:`복주머니를 골라 ${obj(p.n)} 정해요`);order=mix(p.o.map((_,i)=>i));
  $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):order.map((_,i)=>`<button data-pick="${i}" aria-label="${i+1}번 복주머니"><span><span class="in"></span><span class="lid">${POUCH(i)}</span></span><em style="font-style:normal;min-height:19px"></em></button>`).join('');
  $('lids').querySelectorAll('.in').forEach(x=>x.innerHTML='<svg viewBox="0 0 180 138"></svg>')}
-const told=(p,v)=>p.l?`${p.o[v]}! ${p.l} ${'★'.repeat(p.v[v][0])}`:`${p.o[v]}!`;
+const told=(p,v)=>`${p.o[v]}!`;
 $('lids').onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.disabled)return;const p=PARTS[S.cur];clearTimeout(timer);
  if(b.dataset.man){const v=+b.dataset.man;push();S.p[p.k]=v;keep();draw(1,p.k);slots();lids();$('msg').textContent=told(p,v);$('lids').querySelector(`[data-man="${v}"]`).focus();return}
  const v=order[+b.dataset.pick];busy=true;slots();b.querySelector('.in').innerHTML=icon(p.k,v);b.querySelector('em').textContent=p.o[v];b.classList.add('open');$('lids').querySelectorAll('button').forEach(x=>x.disabled=true);
@@ -223,41 +224,45 @@ $('af').onsubmit=e=>{e.preventDefault();const y=+$('by').value,m=+$('bm').value,
  if(!y||!m||!d){$('aerr').textContent='년, 월, 일을 모두 골라 주세요. 알려 주기 싫으면 비밀로 하셔도 돼요.';return}
  const b=new Date(y,m-1,d),t=now(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(b.getMonth()!==m-1){$('aerr').textContent=`${y}년 ${m}월에는 ${d}일이 없어요.`;return}if(b>T){$('aerr').textContent='아직 태어나지 않은 날이에요.';return}
  let man=T.getFullYear()-y;let nb=new Date(T.getFullYear(),m-1,d);if(nb>T)man--;else if(+nb!==+T)nb=new Date(T.getFullYear()+1,m-1,d);
- begin({age:man,start:man,secret:false,se:T.getFullYear()-y+1,dday:Math.round((nb-T)/864e5)})};
-$('secret').onclick=()=>{const a=1+rnd(99);begin({age:a,start:a,secret:true})};
+ begin({age:T.getFullYear()-y+1,man,secret:false,dday:Math.round((nb-T)/864e5)})};
+$('secret').onclick=()=>{const a=2+rnd(98);begin({age:a,man:a-1-rnd(2),secret:true})};
 function begin(a){A={...a,bowls:0};$('aerr').textContent='';go('cook')}
 function go(v){view=v;$('intro').hidden=v!=='intro';$('cook').hidden=v==='intro';$('make').hidden=v==='res';$('res').hidden=v!=='res';if(v==='cook'){draw();slots();lids()}scrollTo(0,0)}
 $('again').onclick=$('again2').onclick=()=>{if(!busy){clearTimeout(timer);A=null;$('by').value=$('bm').value=$('bd').value='';go('intro')}};
 function eat(kind){if(busy||!A||!done())return;clearTimeout(timer);busy=true;slots();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=true;
  const T=calm()?20:520,say=['후루룩…','쫄깃쫄깃…','꿀꺽!'];$('who').textContent='';if(view==='res')draw(1);
  [.8,.45,0].forEach((f,i)=>setTimeout(()=>{draw(f);$('soup').textContent=say[i];$('who').textContent='떡국 먹는 중'},T*(i+.6)));
- setTimeout(()=>{const got=kind?1+rnd(999):1;A={...A,before:A.age,age:A.age+got,got,kind,bowls:A.bowls+1};busy=false;hi=HELLO[rnd(HELLO.length)];for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=false;view='res';$('make').hidden=true;$('res').hidden=false;result();$('res').focus({preventScroll:true});if(innerWidth<900)scrollTo(0,0)},T*4)}
+ setTimeout(()=>{const got=kind?1+rnd(999):1;A={...A,before:both(A.age,A.man),age:A.age+got,man:A.man+got,got,kind,bowls:A.bowls+1};busy=false;bless();for(const b of['more','swap','shoot','newp','again2'])$(b).disabled=false;view='res';$('make').hidden=true;$('res').hidden=false;result();$('res').focus({preventScroll:true});if(innerWidth<900)scrollTo(0,0)},T*4)}
+const bless=()=>{let n;do n=HELLO[rnd(HELLO.length)];while(n===hi);hi=n};
+$('bnext').onclick=()=>{bless();$('btext').textContent=hi};
 $('e0').onclick=()=>eat(0);$('e1').onclick=()=>eat(1);$('more').onclick=()=>eat(A.kind);$('swap').onclick=()=>eat(1-A.kind);
 $('newp').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();go('cook')};
-const title=n=>TITLE.filter(t=>n>=t[0]).pop()[1],yearOf=n=>{const y=Yr()-n;return y>0?`${y}년`:`기원전 ${1-y}년`};
+const title=n=>TITLE.filter(t=>n>=t[0]).pop()[1],yearOf=n=>{const y=Yr()-n+1;return y>0?`${y}년`:`기원전 ${1-y}년`};
 function result(){
- const a=A,d=now(),today=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,from=a.bowls>1?`${N(a.before)}살`:a.secret?`비밀 나이 ${a.before}살`:`만 ${a.before}살`;
+ const a=A,d=now(),today=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,from=(a.secret&&a.bowls<2?'비밀 나이 ':'')+a.before;
  draw(0);$('who').textContent=`${N(a.bowls)}그릇째 뚝딱`;$('res').className=a.kind?'mystic':'';
  $('rn').textContent=`${N(a.got)}살 먹었어요!`;
- $('rage').innerHTML=a.kind?`과감한 한 그릇이었어요. ${from}에서 한 그릇 만에 ${N(a.got)}살을 먹어서 <b>이제 ${N(a.age)}살입니다.</b>`:`${a.bowls>1?'':a.secret?'':`오늘(${today}) 기준으로 `}${from}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 ${N(a.age)}살입니다.</b>`;
- $('rt').textContent=a.age>=100||a.kind?`${N(a.age)}살이면 ${yearOf(a.age)}에 태어난 셈이에요. 당신은 이제 ‘${title(a.age)}’!`:a.secret?'진짜 나이는 비밀로 해 둘게요.':a.bowls>1?`오늘만 ${N(a.bowls)}그릇째예요. 배부르지 않아요?`:`${a.dday===0?'오늘이 생일이네요. 축하해요!':`다음 생일까지 ${N(a.dday)}일 남았어요.`} 예전처럼 세는나이로는 올해 ${a.se}살이에요.`;
- $('luck').innerHTML=['top','broth','tteok','main','egg'].map(k=>{const[n,s,t]=luckOf(k);return`<li><b>${n}</b><i role="img" aria-label="별 5개 중 ${s}개">${'★'.repeat(s)}<s>${'★'.repeat(5-s)}</s></i><p>${t}</p></li>`}).join('');
+ $('rage').innerHTML=a.kind?`과감한 한 그릇이었어요. ${from}에서 한 그릇 만에 ${N(a.got)}살을 먹어서 <b>이제 ${both(a.age,a.man)}입니다.</b>`:`${a.bowls>1?'':a.secret?'':`오늘(${today}) 기준으로 `}${from}이었는데, 떡국 한 그릇을 비우고 딱 1살 먹어서 <b>이제 ${both(a.age,a.man)}입니다.</b>`;
+ $('rt').textContent=a.age>=100||a.kind?`${N(a.age)}살이면 ${yearOf(a.age)}에 태어난 셈이에요. 당신은 이제 ‘${title(a.age)}’!`:a.secret?'진짜 나이는 비밀로 해 둘게요.':a.bowls>1?`오늘만 ${N(a.bowls)}그릇째예요. 배부르지 않아요?`:`${a.dday===0?'오늘이 생일이네요. 축하해요!':`다음 생일까지 ${N(a.dday)}일 남았어요.`}`;
+ $('btext').textContent=hi;
  $('more').textContent='한 그릇 더';$('more').className=a.kind?'my':'go';$('swap').textContent=a.kind?'이번엔 평범하게 먹기':'이번엔 과감하게 먹기'}
 
 // ───────── 이미지 저장/복사 ─────────
 const inClaude=!!window.claude?.use;let dl=null;if(inClaude)claude.use('downloads').then(d=>dl=d).catch(()=>{});
 const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
 async function card(){
- const W=1080,H=1560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft='"Yeon Sung",sans-serif',fb='"Gowun Dodum",sans-serif',age=$('showage').checked,all=document.body.textContent.slice(0,6000)+hi+soupName()+$('res').textContent;
+ const W=1080,H=1400,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft='"Yeon Sung",sans-serif',fb='"Gowun Dodum",sans-serif',age=$('showage').checked,all=document.body.textContent.slice(0,6000)+hi+soupName()+$('res').textContent;
  await Promise.all([ft,fb].map(f=>document.fonts.load(`40px ${f}`,all).catch(()=>{})));
  const T=(s,X,Y,z,f,col,al='left',max=940)=>{x.fillStyle=col;x.textAlign=al;do x.font=`${z}px ${f}`;while(x.measureText(s).width>max&&--z>14);x.fillText(s,X,Y)};
  x.fillStyle='#b5d3c4';x.fillRect(0,0,W,H);
  x.drawImage(await load(art(S.p,1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" ').replace('xMidYMid','xMidYMid')),0,0,1080,790);
- x.fillStyle='#c93f28';x.fillRect(0,790,W,150);T(soupName(),W/2,836,32,ft,'#ffe3a6','center');T(hi,W/2,908,60,ft,'#fff','center',1000);
- x.fillStyle='#fffaf0';x.beginPath();x.roundRect(48,972,W-96,540,34);x.fill();
+ x.fillStyle='#c93f28';x.fillRect(0,790,W,150);T(soupName(),W/2,836,32,ft,'#ffe3a6','center');T('새해 복 많이 받으세요!',W/2,908,64,ft,'#fff','center',1000);
+ x.fillStyle='#fffaf0';x.beginPath();x.roundRect(48,972,W-96,380,34);x.fill();
  T(`${N(A.got)}살 먹었어요!`,92,1074,88,ft,A.kind?'#27476b':'#c93f28','left',900);
- T(age?`이제 ${N(A.age)}살입니다`:`떡국 ${N(A.bowls)}그릇 뚝딱`,92,1136,40,ft,'#22322c');if(age&&(A.kind||A.age>=100))T(title(A.age),W-92,1136,30,fb,'#22322c','right',520);
- ['top','broth','tteok','main','egg'].forEach((k,i)=>{const[n,s,t]=luckOf(k),Y=1214+i*60;T(n,92,Y,36,ft,'#22322c');T('★'.repeat(s),208,Y,29,fb,'#c93f28');T(t,378,Y,29,fb,'#22322c','left',610)});
+ T(age?`이제 ${both(A.age,A.man)}입니다`:`떡국 ${N(A.bowls)}그릇 뚝딱`,92,1136,40,ft,'#22322c');if(age&&(A.kind||A.age>=100))T(title(A.age),W-92,1136,30,fb,'#22322c','right',430);
+ x.fillStyle='#ffe6ad';x.beginPath();x.roundRect(80,1168,W-160,152,22);x.fill();
+ // 덕담은 띄어쓰기에서 줄을 바꿔 최대 두 줄로
+ x.font=`46px ${ft}`;const L=[''];hi.split(' ').forEach(w=>{const t=(L[L.length-1]+' '+w).trim();if(x.measureText(t).width>820&&L[L.length-1])L.push(w);else L[L.length-1]=t});L.forEach((t,i)=>T(t,W/2,1260+(i-(L.length-1)/2)*56,46,ft,'#22322c','center',860));
  return new Promise(ok=>c.toBlob(ok,'image/png'))}
 const says=t=>$('smsg').textContent=t,fn=()=>`${soupName()}.png`,file=()=>new File([shot],fn(),{type:'image/png'});
 async function remake(){const m=await card();shot=m;const o=$('simg').src;$('simg').src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o)}
