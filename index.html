@@ -72,8 +72,8 @@ html:lang(en) :is(h1,h2,p,button,span,b,small){word-break:normal!important}html:
 <section id="stage" aria-label="지금 끓이는 떡국"><div id="scene"></div><div id="sign"><small id="who"></small><span id="soup"></span></div></section>
 <section id="ctl">
 <div id="make" style="display:grid;gap:16px"><div id="slots"></div>
-<div id="box"><div id="tabs"><button id="t0">복주머니 열기</button><button id="t1">직접 고르기</button></div><div id="step"><button id="prev" aria-label="이전 항목" title="이전 항목">‹</button><p id="msg" class="t" aria-live="polite"></p><button id="nextp" aria-label="다음 항목" title="다음 항목">›</button></div><div id="lids"></div></div>
-<div class="row" id="acts"><button id="all" class="go">한 번에 다 넣기</button><button id="undo">되돌리기</button><button id="reset">냄비 비우기</button></div>
+<div id="box"><div id="tabs"><button id="t0">전체 랜덤</button><button id="t1">직접 고르기</button></div><div id="step"><button id="prev" aria-label="이전 항목" title="이전 항목">‹</button><p id="msg" class="t" aria-live="polite"></p><button id="nextp" aria-label="다음 항목" title="다음 항목">›</button></div><div id="lids"></div></div>
+<div class="row" id="acts"><button id="undo">되돌리기</button><button id="reset">냄비 비우기</button></div>
 <div id="eat"><h2>나이를 어떻게 먹을까요?</h2><p id="ehint"></p><div class="row"><button id="e0" class="go">평범하게 먹기</button><button id="e1" class="my">과감하게 먹기</button></div></div>
 <div class="row"><button id="again">나이 다시 정하기</button><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a class="btn" href="https://ton-petstone.github.io/Random_Sheep_2027/">랜덤 양 만들러 가기</a></div></div>
 <style>
@@ -131,7 +131,7 @@ const DICT={"이미지를 만들지 못했어요. 다시 눌러 주세요":["Cou
 "이전 항목":["Previous","前の項目","上一项"],
 "다음 항목":["Next","次の項目","下一项"],
 "랜덤 떡국 끓이기":["Random Tteokguk Kitchen","ランダムトックク作り","随机年糕汤厨房"],
-"복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.":["In Korea, a bowl of tteokguk (rice cake soup) on New Year's Day is said to make you a year older. Open lucky pouches, fill your bowl, and eat up.","韓国ではお正月にトックク（韓国風お雑煮）を食べると、ひとつ年を取ると言います。福袋を開けて具材を引き、一杯食べて、年も取りましょう。","在韩国，新年吃一碗年糕汤就代表长了一岁。打开福袋抽食材，吃完一碗，也长一岁吧。"],
+"복주머니를 열어 재료를 뽑고, 한 그릇 비우고, 나이도 먹어요.":["In Korea, a bowl of tteokguk (rice cake soup) on New Year's Day is said to make you a year older. Open a lucky pouch, fill your bowl, and eat up.","韓国ではお正月にトックク（韓国風お雑煮）を食べると、ひとつ年を取ると言います。福袋を開けて具材を引き、一杯食べて、年も取りましょう。","在韩国，新年吃一碗年糕汤就代表长了一岁。打开福袋抽食材，吃完一碗，也长一岁吧。"],
 "언제 태어났어요?":["When were you born?","生まれたのはいつですか？","你是什么时候出生的？"],
 "년":["Year","年","年"],
 "월":["Month","月","月"],
@@ -142,9 +142,9 @@ const DICT={"이미지를 만들지 못했어요. 다시 눌러 주세요":["Cou
 "생년월일은 나이를 계산할 때만 쓰고, 저장하거나 어디로 보내지 않아요. 비밀로 하면 나이가 랜덤으로 정해져요.":["Your birth date is used only to work out your age. It isn't saved or sent anywhere. If you keep it secret, you'll get a random age.","生年月日は年齢の計算にだけ使い、保存や送信はしません。秘密にすると、年齢はランダムに決まります。","出生日期只用于计算年龄，不会保存，也不会发送到任何地方。选择保密时，年龄会随机决定。"],
 "랜덤 양 만들러 가기":["Make a random sheep","ランダムひつじを作りに行く","去做随机小羊"],
 "지금 끓이는 떡국":["The tteokguk you're cooking","いま作っているトックク","正在煮的年糕汤"],
-"복주머니 열기":["Open pouches","福袋を開ける","打开福袋"],
+"전체 랜덤":["All random","全部ランダム","全部随机"],
+"복주머니를 하나 열면 떡국이 완성돼요":["One pouch fills the whole bowl","福袋を1つ開けると、トッククが完成します","打开一个福袋，年糕汤就完成"],
 "직접 고르기":["Choose myself","自分で選ぶ","自己选"],
-"한 번에 다 넣기":["Add everything","一気に全部入れる","一次全放"],
 "냄비 비우기":["Empty the pot","鍋を空にする","清空锅子"],
 "나이를 어떻게 먹을까요?":["How will you eat up the years?","どんなふうに年を取りますか？","想怎么长岁数？"],
 "평범하게 먹기":["Eat normally","ふつうに食べる","普通地吃"],
@@ -275,7 +275,6 @@ const DICT={"이미지를 만들지 못했어요. 다시 눌러 주세요":["Cou
 "고정하면 한 번에 넣어도 안 바뀌어요":["Locked items stay the same when you add everything","固定すると、一気に入れても変わりません","锁定后，一次全放时也不会改变"],
 "떡국이 다 끓었어요. 식기 전에 드세요!":["Your tteokguk is ready. Eat it while it's hot!","トッククができました。冷めないうちにどうぞ！","年糕汤煮好了，趁热吃吧！"],
 "재료를 {c}개 더 넣으면 먹을 수 있어요.":["Add {c#more item/more items} and you can eat.","あと{c}つ入れると食べられます。","再放{c}样就可以吃了。"],
-"복주머니를 골라 {n:을/를} 정해요":["Pick a pouch for: {n}","福袋を選んで「{n}」を決めます","选个福袋决定：{n}"],
 "{n:을/를} 직접 골라요":["Choose: {n}","「{n}」を自分で選びます","自己选择：{n}"],
 "{c}번 복주머니":["Pouch {c}","福袋{c}","第{c}个福袋"],
 "떡국 완성! 아래에서 나이를 먹어요":["Tteokguk's ready! Eat it below","トックク完成！下で食べて年を取りましょう","年糕汤完成！在下面吃掉它长一岁吧"],
@@ -425,12 +424,12 @@ const TA=['동그란','어슷','조랭이','하트','별','엽전','무지개','
 // ───────── 상태 ─────────
 function relang(){const k=HELLO.indexOf(hi);applyLang();hi=HELLO[k<0?0:k];if($('aerr').textContent)$('aerr').textContent='';$('pic').innerHTML=art({bowl:0,broth:1,tteok:0,main:1,egg:1,top:0,side:0,bg:2});if(view==='cook'){draw();slots();lids()}else if(view==='res')result()}
 [PARTS,HELLO,TITLE,TA].forEach(loc);
-let S={p:{},lock:{},cur:0,mode:0},A=null,hist=[],busy=false,timer=0,order=[],hi=HELLO[0],shot=null,view='intro';
+let S={p:{},lock:{},cur:0,mode:0},A=null,hist=[],busy=false,timer=0,hi=HELLO[0],shot=null,view='intro';
 // A(나이)는 저장하지 않음. age: 한국나이, man: 만 나이. 떡국을 먹으면 둘 다 같은 만큼 늘어남
 const both=(k,m)=>$t('{k}살(만 {m}살)',{k:N(k),m:N(m)});
 const KEY='random-tteokguk-v1',keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const now=()=>new Date(),Yr=()=>now().getFullYear(),N=Num,push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
-const done=()=>PARTS.every(p=>S.p[p.k]!==undefined),count=()=>PARTS.filter(p=>S.p[p.k]!==undefined).length,next=()=>{for(let i=1;i<=8;i++){const j=(S.cur+i)%8;if(S.p[PARTS[j].k]===undefined)return j}return-1};
+const done=()=>PARTS.every(p=>S.p[p.k]!==undefined),count=()=>PARTS.filter(p=>S.p[p.k]!==undefined).length;
 const pn=(k,v=S.p[k])=>PARTS.find(p=>p.k===k).o[v];
 // 떡국 이름은 언어마다 어순이 달라 따로 조립
 const soupName=()=>{const p=S.p,b=p.broth!==undefined?pn('broth'):'',k=p.tteok!==undefined?TA[p.tteok]:'',m=p.main!==undefined?pn('main'):'',lo=x=>x==='Milky Way'?x:x.toLowerCase();if(!b&&!k&&!m)return $t('아직 맹물이에요');
@@ -443,23 +442,27 @@ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const side=()=>innerWidth>=900||matchMedia('(min-width:560px) and (max-height:480px)').matches;
 function draw(full=1,newk){$('scene').innerHTML=art(S.p,full,newk);if(!side())$('scene').firstChild.setAttribute('viewBox','0 262 800 470');$('soup').textContent=soupName();$('who').textContent=A?$t(A.secret?$t('비밀 손님 · {a}'):$t('지금 {a}'),{a:both(A.age,A.man)}):''}
 function slots(){
- $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${$t('{n} 고정',{n:p.n})}" title="${$t('고정하면 한 번에 넣어도 안 바뀌어요')}" ${v===undefined?'disabled hidden':busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
+ $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot"><button data-i="${i}" class="${S.mode&&i===S.cur?'on':''}" aria-pressed="${!!S.mode&&i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.o[v]}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${$t('{n} 고정',{n:p.n})}" title="${$t('고정하면 한 번에 넣어도 안 바뀌어요')}" ${v===undefined?'disabled hidden':busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
  [0,1].forEach(i=>{$('t'+i).setAttribute('aria-pressed',S.mode===i);$('t'+i).disabled=busy});
- for(const b of['all','reset','again','prev','nextp'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('e0').disabled=$('e1').disabled=busy||!done();
+ for(const b of['reset','again','prev','nextp'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('e0').disabled=$('e1').disabled=busy||!done();
  $('ehint').textContent=done()?$t('떡국이 다 끓었어요. 식기 전에 드세요!'):$t('재료를 {c}개 더 넣으면 먹을 수 있어요.',{c:8-count()})}
-function lids(){clearTimeout(timer);const p=PARTS[S.cur];$('msg').textContent=`${S.cur+1}/${PARTS.length} `+(S.mode?$t('{n:을/를} 직접 골라요',{n:p.n}):$t('복주머니를 골라 {n:을/를} 정해요',{n:p.n}));order=mix(p.o.map((_,i)=>i));
- $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):order.map((_,i)=>`<button data-pick="${i}" aria-label="${$t('{c}번 복주머니',{c:i+1})}"><span><span class="in"></span><span class="lid">${POUCH(i)}</span></span><em style="font-style:normal;min-height:19px"></em></button>`).join('');
- $('lids').querySelectorAll('.in').forEach(x=>x.innerHTML='<svg viewBox="0 0 180 138"></svg>')}
+// mode 0: 전체 랜덤(복주머니 하나로 전부), 1: 직접 고르기
+function lids(){clearTimeout(timer);const p=PARTS[S.cur];for(const b of['prev','nextp'])$(b).style.visibility=S.mode?'':'hidden';
+ $('msg').textContent=S.mode?`${S.cur+1}/${PARTS.length} `+$t('{n:을/를} 직접 골라요',{n:p.n}):$t('복주머니를 하나 열면 떡국이 완성돼요');
+ $('lids').innerHTML=S.mode?p.o.map((o,v)=>`<button class="pick" data-man="${v}" aria-pressed="${S.p[p.k]===v}"><span>${icon(p.k,v)}</span>${o}</button>`).join(''):[...Array(8)].map((_,i)=>`<button data-pick="${i}" aria-label="${$t('{c}번 복주머니',{c:i+1})}"><span><span class="in"><svg viewBox="0 0 180 138"></svg></span><span class="lid">${POUCH(i)}</span></span></button>`).join('')}
 const toBox=()=>{if(innerWidth<900)scrollTo({top:side()?$('box').getBoundingClientRect().top+scrollY-6:0,behavior:calm()?'auto':'smooth'})};
 const told=(p,v)=>`${p.o[v]}!`;
 $('lids').onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.disabled)return;const p=PARTS[S.cur];clearTimeout(timer);
  if(b.dataset.man){const v=+b.dataset.man;push();S.p[p.k]=v;keep();draw(1,p.k);slots();lids();$('msg').textContent=told(p,v);$('lids').querySelector(`[data-man="${v}"]`).focus();return}
- const v=order[+b.dataset.pick];busy=true;slots();b.querySelector('.in').innerHTML=icon(p.k,v);b.querySelector('em').textContent=p.o[v];b.classList.add('open');$('lids').querySelectorAll('button').forEach(x=>x.disabled=true);
- setTimeout(()=>{push();S.p[p.k]=v;busy=false;keep();draw(1,p.k);slots();$('msg').textContent=told(p,v);const j=next();later(()=>{if(j>=0){S.cur=j;keep();slots();lids()}else{lids();$('msg').textContent=$t('떡국 완성! 아래에서 나이를 먹어요')}},j<0?1900:1500)},calm()?30:620)};
-$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}S.cur=+b.dataset.i;keep();slots();lids();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});toBox()};
+ // 고정하지 않은 재료를 모두 새로 뽑아 하나씩 떨어뜨림
+ const f=PARTS.filter(p=>!S.lock[p.k]);if(!f.length){$('msg').textContent=$t('모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요');return}
+ const q={...S.p};f.forEach(p=>q[p.k]=rnd(p.o.length));push();busy=true;slots();
+ b.querySelector('.in').innerHTML=`<svg viewBox="100 260 600 460" aria-hidden="true"><g transform="translate(0 60)">${bowl(q)}</g></svg>`;b.classList.add('open');$('lids').querySelectorAll('button').forEach(x=>x.disabled=true);
+ let t=0;const go=()=>{if(t<f.length){const k=f[t].k;S.p[k]=q[k];draw(1,k);if(!t||!moving())slots();t++;setTimeout(go,calm()?0:190)}
+  else{busy=false;keep();slots();const m=$t('떡국 완성! 아래에서 나이를 먹어요');$('msg').textContent=m;later(()=>{lids();$('msg').textContent=m},1500)}};
+ setTimeout(go,calm()?0:620)};
+$('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}S.cur=+b.dataset.i;S.mode=1;keep();slots();lids();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});toBox()};
 [0,1].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();lids()});
-$('all').onclick=()=>{clearTimeout(timer);toBox();const f=PARTS.filter(p=>!S.lock[p.k]);if(!f.length){$('msg').textContent=$t('모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요');return}push();busy=true;let t=0;
- const go=()=>{if(t<f.length){S.p[f[t].k]=rnd(f[t].o.length);draw(1,f[t].k);if(!t||!moving())slots();t++;setTimeout(go,calm()?0:190)}else{busy=false;keep();slots();lids();$('msg').textContent=$t('떡국 완성! 아래에서 나이를 먹어요')}};go()};
 for(const[k,d]of[['prev',7],['nextp',1]])$(k).onclick=()=>{if(busy)return;clearTimeout(timer);S.cur=(S.cur+d)%8;keep();slots();lids()};
 $('undo').onclick=()=>{if(!hist.length)return;S.p=JSON.parse(hist.pop());keep();draw();slots();lids()};
 $('reset').onclick=()=>{push();S.p={};S.lock={};S.cur=0;keep();draw();slots();lids()};
@@ -541,4 +544,5 @@ function start(d){
  if(d?.A){A=d.A;if(d.view==='res'&&A.bowls){go('cook');view='res';$('make').hidden=true;$('res').hidden=false;result()}else go('cook')}else go('intro')}
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,A,view}));if(h?.ready)h.ready(start);else start(h?.data)
 }
-</script></body></html>
+</script><script data-goatcounter="https://tonsik.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
